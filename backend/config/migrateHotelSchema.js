@@ -1,6 +1,22 @@
 const db = require('./db');
 
 async function migrateHotelSchema() {
+    await db.query(
+        `CREATE TABLE IF NOT EXISTS hotels (
+            hotel_id INT NOT NULL AUTO_INCREMENT,
+            hotel_name VARCHAR(100) NOT NULL,
+            location VARCHAR(255) DEFAULT NULL,
+            website VARCHAR(255) NOT NULL,
+            business_email VARCHAR(255) NOT NULL,
+            hotel_phone_number VARCHAR(32) NOT NULL,
+            number_of_floors SMALLINT UNSIGNED NOT NULL DEFAULT 5,
+            logo MEDIUMTEXT NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (hotel_id),
+            UNIQUE KEY hotel_name (hotel_name)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
+    );
+
     const [columns] = await db.query(
         `SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH
          FROM INFORMATION_SCHEMA.COLUMNS
