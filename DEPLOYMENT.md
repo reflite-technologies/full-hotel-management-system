@@ -1,39 +1,61 @@
-# Deployment
+# Railway deployment
 
-The backend serves the public site at `/`, the hotel application under
-`/FRONTEND/`, and the database-backed readiness check at `/api/health`.
+This repository deploys as one service: the backend serves the public site at
+`/`, the hotel application under `/FRONTEND/`, and the database-backed health
+check at `/api/health`. GitHub stores the source; Railway builds and hosts the
+app and frontend from the root `Dockerfile`.
 
-## Container deployment
+1. In Railway, create a project and add a MySQL service with a clean database.
+   Temporarily enable its public TCP proxy so you can import the baseline from
+   the repository root:
 
-Build the image from the project root:
+   ```sh
+   mysql --host=PUBLIC_HOST --port=PUBLIC_PORT --user=MYSQLUSER -p MYSQLDATABASE \
+     < backend/database/schema.sql
+   ```
 
-```sh
-docker build -t reflite-hotel-management .
-```
+   Replace the placeholders with the MySQL service's public TCP proxy details;
+   `-p` prompts for the password.
+   Disable public database access when the import is complete. This file
+   contains table definitions, indexes, and constraints only; it does not
+   import application records. Do not import the old database dump into
+   production unchanged.
+2. Add a service from this GitHub repository and use the repository root as
+   the service root. Railway detects the root `Dockerfile`.
+3. Generate a public Railway domain. Add these variables to the app service,
+   using Railway's variable reference picker for the MySQL service values:
+   - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+   - `JWT_SECRET` (a long, randomly generated secret)
+   - `FRONTEND_URL` and `CORS_ORIGINS` (the app's public HTTPS origin)
+   - `MIGRATE_ON_STARTUP=false`
 
-Provide production environment variables through the hosting platform's secret
-manager. Do not put credentials in the image or commit a `.env` file. Configure
-`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`,
-`FRONTEND_URL`, and `CORS_ORIGINS`. Configure `EMAIL_USER` and `EMAIL_PASSWORD`
-for email features. For live M-Pesa payments, also configure production Daraja
-credentials, `MPESA_ENV=production`, the public HTTPS callback URL, and a
-random callback token of at least 32 characters. Use `.env.example` as the
-variable reference at `backend/.env.example`.
+   Configure secrets in Railway, not in source control. `PORT` is provided by
+   Railway; the container listens on it. See [backend/.env.example](backend/.env.example)
+   for optional email and M-Pesa settings.
+4. Set the Railway service's pre-deploy command to `npm run migrate`. The
+   Docker image's working directory is `/app/backend`, so this applies the
+   incremental migrations before each release. Keep
+   `MIGRATE_ON_STARTUP=false` so application replicas do not run migrations
+   independently at startup.
+   Set `FRONTEND_URL` and `CORS_ORIGINS` to the exact public origin (for
+   example, `https://your-service.up.railway.app`) and set the Railway health
+   check path to `/api/health`.
+5. After the first successful deployment, create the initial Super Admin from
+   the Railway service shell. Temporarily set `SUPER_ADMIN_NAME`,
+   `SUPER_ADMIN_EMAIL`, and `SUPER_ADMIN_PASSWORD` as Railway variables, then
+   run:
 
-Provision a clean MySQL-compatible database. The SQL dump contains data
-inserts, so do not import it into production unchanged; prepare and review a
-schema-only baseline first. The incremental migrations require that baseline
-schema to exist. Run the migrations once:
+   ```sh
+   npm run create-super-admin
+   ```
 
-```sh
-docker run --rm --env-file /path/to/production.env \
-  --entrypoint npm reflite-hotel-management run migrate
-```
-
-Set `MIGRATE_ON_STARTUP=false` in the long-running service after the migration
-step. The container listens on `PORT` (default `5000`); configure the platform
-to route public HTTPS traffic to that port. The health check returns success
-only while the database is reachable.
+   Use a unique password of at least 12 characters and remove these three
+   variables after the account is created. This command creates a Super Admin
+   only through the server-side script; there is no public Super Admin
+   registration endpoint.
+6. Verify `/`, `/FRONTEND/LOG-IN%20PAGE/log-in_page.html`, and `/api/health` on
+   the deployed HTTPS origin. The health check succeeds only when the database
+   is reachable.
 
 ## Local Wi-Fi access
 
@@ -69,12 +91,8 @@ be kept stable on the local network if you rely on emailed links.
 
 ## Pre-launch checks
 
-- Confirm the platform has injected all required secrets and database settings.
-- Verify `/`, `/FRONTEND/LOG-IN%20PAGE/log-in_page.html`, and `/api/health` on
-  the deployed HTTPS origin.
-- Set `CORS_ORIGINS` to the exact origin(s) that host the frontend.
+- Confirm Railway has injected all required secrets and database settings.
+- Run `npm test --prefix backend` before deploying.
 - Verify email delivery and, if enabled, M-Pesa callbacks against the live
   provider before accepting real payments.
-- Run `npm test --prefix backend` before building the release image.
-- Configure automated database backups and persistent storage for any
-  deployment-managed user uploads.
+- Configure automated database backups before storing production data.

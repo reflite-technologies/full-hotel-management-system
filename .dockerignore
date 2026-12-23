@@ -1,5 +1,6 @@
 .git
 **/node_modules
+/database/
 backend/.env
 backend/.env.*
 !backend/.env.example

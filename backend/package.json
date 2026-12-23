@@ -21,6 +21,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "migrate": "node scripts/migrate.js",
+    "create-super-admin": "node scripts/createSuperAdmin.js",
     "test": "node --test test/*.test.js",
     "test:email": "node scripts/sendTestEmail.js"
   },
