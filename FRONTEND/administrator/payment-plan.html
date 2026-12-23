@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Payment Plan | REFLITE</title>
+    <link rel="stylesheet" href="payment-plan.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <main class="plan-shell">
+        <header class="plan-header">
+            <a class="plan-brand" href="dashboard.html"><img src="../IMAGES/logo.png" alt=""><span>REFLITE</span></a>
+            <button type="button" class="plan-signout" id="sign-out">Sign out</button>
+        </header>
+        <section class="plan-card" aria-labelledby="plan-title">
+            <p class="plan-eyebrow">HOTEL SUBSCRIPTION</p>
+            <h1 id="plan-title">Choose a payment plan</h1>
+            <p class="plan-intro">Your paid term starts only after M-Pesa confirms your payment and the Super Admin approves it. No payment is charged automatically.</p>
+            <div class="plan-current" id="subscription-summary" role="status" aria-live="polite">Loading your hotel subscription…</div>
+
+            <form id="checkout-form">
+                <label for="plan-code">Payment plan</label>
+                <select id="plan-code" name="plan_code" required>
+                    <option value="">Loading plans…</option>
+                </select>
+
+                <label for="phone-number">M-Pesa phone number</label>
+                <input id="phone-number" name="phone_number" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" required>
+                <p class="plan-hint">Enter a Kenyan Safaricom number in 07XX XXX XXX or 2547XX XXX XXX format.</p>
+
+                <button class="plan-pay-button" id="pay-button" type="submit">
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                    Pay with M-Pesa
+                </button>
+                <button class="plan-refresh-button" id="refresh-status-button" type="button" hidden>
+                    Refresh payment status
+                </button>
+                <p class="plan-message" id="checkout-message" role="status" aria-live="polite" hidden></p>
+                <p class="plan-error" id="plan-error" role="alert" hidden></p>
+            </form>
+
+            <div class="plan-footer">
+                <a href="../LOG-IN%20PAGE/log-in_page.html">Return to sign in</a>
+                <a href="dashboard.html" id="dashboard-link" hidden>Return to dashboard</a>
+            </div>
+        </section>
+    </main>
+    <script src="payment-plan.js" defer></script>
+</body>
+</html>

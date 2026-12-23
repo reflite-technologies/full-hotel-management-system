@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Settings | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="accountant.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="accountant-panel" data-page="settings">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Settings</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Accountant navigation">
+			<a href="dashboard.html">Dashboard</a>
+			<a href="payments.html">Payments</a>
+			<a href="invoices.html">Invoices</a>
+			<a href="expenses.html">Expenses</a>
+			<a href="payroll.html">Payroll</a>
+			<a href="reports.html">Reports</a>
+			<a class="active" href="settings.html">Settings</a>
+		</nav>
+		<div class="accountant-card">
+			<span class="avatar" id="accountant-avatar">A</span>
+			<div>
+				<strong id="accountant-name">Accountant</strong>
+				<small id="accountant-role">Accounting</small>
+			</div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content">
+		<section class="page-header">
+			<div>
+				<p class="eyebrow">Account</p>
+				<h1>My settings</h1>
+				<p>Manage your accounting workspace preferences and notifications.</p>
+			</div>
+			<div class="toolbar">
+				<label class="search-label" for="settings-date">Updated<input type="date" id="settings-date" disabled></label>
+			</div>
+		</section>
+
+		<section class="accounting-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Preferences</p>
+						<h3>Display & locale</h3>
+					</div>
+				</div>
+
+				<form id="settings-form" class="form-stack">
+					<div class="form-grid">
+						<label>Language<select name="language">
+							<option selected>English</option>
+							<option>Swahili</option>
+						</select></label>
+						<label>Currency<input type="text" name="currency" value="KES" readonly></label>
+						<label>Date format<select name="date_format">
+							<option value="DD/MM/YYYY" selected>DD/MM/YYYY</option>
+							<option value="MM/DD/YYYY">MM/DD/YYYY</option>
+							<option value="YYYY-MM-DD">YYYY-MM-DD</option>
+						</select></label>
+						<label>Theme<select name="theme">
+							<option value="light" selected>Light</option>
+							<option value="dark">Dark</option>
+						</select></label>
+						<label>Default page<select name="default_page">
+							<option value="dashboard" selected>Dashboard</option>
+							<option value="payments">Payments</option>
+							<option value="invoices">Invoices</option>
+							<option value="reports">Reports</option>
+						</select></label>
+						<label>Session timeout<select name="session_timeout">
+							<option value="30" selected>30 minutes</option>
+							<option value="15">15 minutes</option>
+							<option value="60">1 hour</option>
+						</select></label>
+						<label class="notification-option">Email notifications<input type="checkbox" name="notifications" value="true" checked></label>
+					</div>
+
+					<div class="form-actions">
+						<button type="reset" class="secondary-button">Reset</button>
+						<button type="submit" class="primary-button">Save settings</button>
+					</div>
+					<p class="form-feedback" id="settings-feedback" role="status"></p>
+				</form>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Security</p>
+						<h3>Access controls</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Assigned hotel</span><strong>Loading</strong></li>
+					<li class="summary-item"><span>Account role</span><strong>Loading</strong></li>
+					<li class="summary-item"><span>Preference storage</span><strong>Loading</strong></li>
+					<li class="summary-item"><span>Email notifications</span><strong>Loading</strong></li>
+				</ul>
+			</article>
+		</section>
+	</main>
+
+	<script src="accountant.js"></script>
+</body>
+</html>

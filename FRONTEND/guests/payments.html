@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Payments | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="guest.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header>
+		<div class="title">
+			<h1 id="guest-hotel-name">REFLITE HOTEL</h1>
+			<span class="time">Guest Portal</span>
+		</div>
+		<div class="action">
+			<button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<a class="back-link header-dashboard-link" href="dashboard.html">Dashboard</a>
+			<button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+		</div>
+	</header>
+
+	<aside>
+		<div class="guest-hotel-brand">
+			<img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);">
+		</div>
+		<nav>
+			<ul>
+				<li><a href="dashboard.html">Dashboard</a></li>
+				<li><a href="rooms.html">Rooms</a></li>
+				<li><a href="reservations.html">My Reservations</a></li>
+				<li class="active"><a href="payments.html">Payments</a></li>
+				<li><a href="services.html">Services</a></li>
+				<li><a href="profile.html">Profile</a></li>
+				<li><a href="settings.html">Settings</a></li>
+			</ul>
+		</nav>
+	</aside>
+
+	<main class="payments-page">
+		<div class="payments-header">
+			<div>
+				<h1>Payments</h1>
+				<p>Make a payment and review your transaction history.</p>
+			</div>
+			<a class="back-link" href="reservations.html">View Reservations</a>
+		</div>
+
+		<div class="payment-summary-cards">
+			<div class="payment-summary-card"><span>Total billed</span><strong id="payment-total-billed">—</strong></div>
+			<div class="payment-summary-card"><span>Total paid</span><strong id="payment-total-paid">—</strong></div>
+			<div class="payment-summary-card"><span>Balance due</span><strong id="payment-balance-due">—</strong></div>
+		</div>
+
+		<section class="payment-workspace">
+			<form id="payment-form" class="payment-page-form">
+				<div class="payment-section-heading">
+					<h2>Make a payment</h2>
+					<span>References are sent to the hotel administrator for verification.</span>
+				</div>
+				<div class="payment-page-grid">
+					<div class="payment-field">
+						<label for="payment-reservation">Reservation</label>
+						<select id="payment-reservation" name="reservation" required>
+							<option value="" selected disabled>Select reservation</option>
+						</select>
+					</div>
+					<div class="payment-field">
+						<label for="payment-reservation-balance">Reservation balance</label>
+						<input type="text" id="payment-reservation-balance" value="—" readonly>
+					</div>
+					<div class="payment-field">
+						<label for="payment-amount">Amount (KES)</label>
+						<input type="number" id="payment-amount" name="amount" min="1" required>
+					</div>
+					<div class="payment-field">
+						<label for="payment-balance-after">Balance after payment</label>
+						<input type="text" id="payment-balance-after" value="—" readonly>
+					</div>
+					<div class="payment-field">
+						<label for="payment-method-page">Payment method</label>
+						<select id="payment-method-page" name="method" required>
+							<option value="" selected disabled>Select payment method</option>
+							<option value="Mpesa">M-Pesa</option>
+							<option value="Card">Card</option>
+							<option value="Bank Transfer">Bank transfer</option>
+						</select>
+					</div>
+					<div class="payment-field">
+						<label for="payment-reference">Transaction reference</label>
+						<input type="text" id="payment-reference" name="reference" placeholder="e.g. QWE12345" required>
+					</div>
+				</div>
+				<div class="payment-form-actions">
+					<button type="reset" class="secondary-action">Clear Form</button>
+					<button type="submit" class="primary-action">Submit for Verification</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="payment-workspace payment-history">
+			<div class="payment-section-heading">
+				<div><h2>Payment History</h2><p>Completed and pending transactions.</p></div>
+			</div>
+			<div class="upcoming-reservations">
+				<table id="payment-history-table">
+					<thead><tr><th>Date</th><th>Reservation</th><th>Method</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+			<div class="pagination" id="payment-pagination" aria-label="Payment history pages"></div>
+		</section>
+	</main>
+
+	<script src="script.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

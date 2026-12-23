@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Hotel Dashboard | REFLITE</title>
+    <link rel="stylesheet" href="../SUPER_ADMIN/style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="hotel-dashboard">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <div class="dashboard-header-spacer"></div>
+        <button class="notification-toggle" id="notification-toggle" type="button" aria-label="Notifications, 0 unread" aria-haspopup="dialog" aria-controls="admin-notifications">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            <span class="notification-toggle-count" id="notification-toggle-count" aria-hidden="true" hidden>0</span>
+        </button>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Administrator</h3>
+                <p class="role">Hotel Administrator</p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Administrator</h3>
+                <p class="email"></p>
+                <p class="role">Hotel Administrator</p>
+            </div>
+            <div class="buttons">
+                <button class="log-out" id="profile-signout" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Sign out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo hotel-brand" style="width:80%;">
+            <img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo"  style="filter: drop-shadow(1px 1px 1px #fff);">
+            <p id="hotel-name" class="hotel-name">Your hotel</p>
+        </div>
+        <nav aria-label="Hotel administration">
+            <ul>
+                <li><a href="dashboard.html" class="active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="rooms.html"><i class="fa-solid fa-bed" aria-hidden="true"></i> Rooms</a></li>
+                <li><a href="reservations.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservations</a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payments</a></li>
+                <li><a href="staff.html"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Staff</a></li>
+                <li><a href="inventory.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventory</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports</a></li>
+                <li><a href="users.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Users</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><button class="sidebar-signout" id="sidebar-signout" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></li>
+            </ul>
+        </nav>
+        <div class="sidebar-brand">
+            <h1>Reflite Technologies</h1>
+            <p>Technology · Creativity · Innovation</p>
+        </div>
+    </aside>
+
+    <main>
+        <div class="container">
+            <section class="banner" aria-labelledby="dashboard-title">
+                <div class="welcome">
+                    <p class="dashboard-eyebrow">HOTEL OPERATIONS</p>
+                    <h1 id="dashboard-title">Welcome back, <span class="welcome-name">Administrator</span></h1>
+                    <p>Here’s your hotel’s latest activity and performance.</p>
+                </div>
+                <div class="banner-image" aria-hidden="true">
+                    <img src="../IMAGES/banner-1.jpeg" alt="">
+                    <img src="../IMAGES/banner-2.jpeg" alt="">
+                    <img src="../IMAGES/banner-3.jpeg" alt="">
+                    <img src="../IMAGES/banner-4.jpeg" alt="">
+                </div>
+            </section>
+
+            <p class="dashboard-data-error" id="dashboard-data-error" role="alert" hidden></p>
+
+            <dialog class="admin-notifications" id="admin-notifications" aria-labelledby="admin-notifications-title">
+                <div class="admin-notifications-header">
+                    <div>
+                        <h2 id="admin-notifications-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</h2>
+                        <p id="admin-notifications-summary" role="status" aria-live="polite">Loading notifications…</p>
+                    </div>
+                    <div class="admin-notifications-actions">
+                        <span class="admin-notification-count" id="admin-notification-count">0 unread</span>
+                        <button class="admin-notifications-mark-all" id="admin-notifications-mark-all" type="button">Mark all read</button>
+                        <button class="admin-notifications-close" id="admin-notifications-close" type="button" aria-label="Close notifications">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <ul class="admin-notification-list" id="admin-notification-list" aria-live="polite"></ul>
+            </dialog>
+
+            <section class="static-cards" aria-label="Hotel overview">
+                <article class="card">
+                    <div class="icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></div>
+                    <div class="details"><h1 data-kpi="totalRooms">—</h1><h3>Total Rooms</h3><p class="progress">Registered in this hotel</p></div>
+                </article>
+                <article class="card">
+                    <div class="icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+                    <div class="details"><h1 data-kpi="availableRooms">—</h1><h3>Available</h3><p class="progress">Ready for guests</p></div>
+                </article>
+                <article class="card">
+                    <div class="icon"><i class="fa-solid fa-person-shelter" aria-hidden="true"></i></div>
+                    <div class="details"><h1 data-kpi="occupiedRooms">—</h1><h3>Occupied</h3><p class="progress">Currently in use</p></div>
+                </article>
+                <article class="card">
+                    <div class="icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+                    <div class="details"><h1 data-kpi="activeReservations">—</h1><h3>Active Reservations</h3><p class="progress">Upcoming or in progress</p></div>
+                </article>
+            </section>
+
+            <section class="dashboard-charts" aria-label="Hotel performance charts">
+                <article class="chart-card bookings-chart">
+                    <div class="chart-heading">
+                        <h2><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Bookings Overview</h2>
+                        <span class="chart-period-label">Last 6 Months</span>
+                    </div>
+                    <svg class="chart" id="bookings-chart" viewBox="0 0 600 220" role="img" aria-label="Monthly reservations for the last six months"></svg>
+                </article>
+                <article class="chart-card performance-chart">
+                    <div class="chart-heading">
+                        <h2><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Room Performance</h2>
+                    </div>
+                    <svg class="chart" id="room-status-chart" viewBox="0 0 500 220" role="img" aria-label="Room counts by availability status"></svg>
+                </article>
+            </section>
+
+            <section class="dashboard-tools" aria-label="Recent activity and hotel tools">
+                <article class="tool-card recent-activities">
+                    <div class="tool-heading">
+                        <h2><i class="fa-solid fa-bolt" aria-hidden="true"></i> Recent Reservations</h2>
+                        <a href="reservations.html">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <ul class="activity-list" id="recent-reservations">
+                        <li><span class="activity-icon activity-booking"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="activity-description">No recent reservations yet.</span></li>
+                    </ul>
+                </article>
+                <article class="tool-card quick-actions-card">
+                    <div class="tool-heading">
+                        <h2><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick actions</h2>
+                    </div>
+                    <div class="quick-action-grid">
+                        <a class="quick-action action-reservations" href="reservations.html"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i><span>Reservations</span></a>
+                        <a class="quick-action action-rooms" href="rooms.html"><i class="fa-solid fa-bed" aria-hidden="true"></i><span>Manage rooms</span></a>
+                        <a class="quick-action action-reports" href="reports.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>View reports</span></a>
+                        <a class="quick-action action-staff" href="staff.html"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Manage staff</span></a>
+                    </div>
+                </article>
+                <article class="tool-card system-status">
+                    <div class="tool-heading">
+                        <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Hotel Status</h2>
+                    </div>
+                    <p class="system-status-summary"><span class="status-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span id="hotel-connection-status">Hotel data status not checked</span></p>
+                    <ul class="status-list" id="hotel-status-list">
+                        <li><span>Hotel profile</span><strong>Not checked</strong></li>
+                        <li><span>Room records</span><strong>Not checked</strong></li>
+                        <li><span>Reservations</span><strong>Not checked</strong></li>
+                    </ul>
+                </article>
+            </section>
+        </div>
+    </main>
+    <script src="dashboard.js" defer></script>
+</body>
+</html>

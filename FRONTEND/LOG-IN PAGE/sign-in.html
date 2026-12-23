@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-In</title>
+    <link rel="stylesheet" href="log-in_page.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+     <main class="container">
+        <section class="information" aria-label="About REFLITE">
+            <div class="logo">
+                <img src="../IMAGES/logo.png" alt="REFLITE">
+            </div>
+            <div class="additional-info">
+                <h2>Welcome to our hotel management system.</h2>
+                <h4>Connect. Collaborate. Succeed.</h4>
+                <div class="icons">
+                    <div class="accomodation">
+                        <i class="fas fa-bed" aria-hidden="true"></i>
+                        <p>Accommodation</p>
+                    </div>
+                    <div class="security">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <p>Security</p>
+                    </div>
+                    <div class="easy-management">
+                        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                        <p>Easy Management</p>
+                    </div>
+                    <div class="customer-support">
+                        <i class="fas fa-headset" aria-hidden="true"></i>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+                <div class="more-info">
+                    <i class="fas fa-hotel" aria-hidden="true"></i>
+                    <div class="content">
+                        <h3>One Account, Multiple Hotels</h3>
+                        <p>Register once and access your favorite hotels across different locations.</p>
+                    </div>
+                    <button class="learn-more" type="button">Learn More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </section>
+         <section class="form" aria-labelledby="login-heading">
+            <div class="form-logo">
+                <img src="../IMAGES/logo.png" alt="REFLITE">
+            </div>
+            <h1>Create an Account!</h1>
+            <p>Register once and connect with your favorite hotels</p>
+            <div class="input-group">
+                <input type="text" id="full-name" name="full-name" placeholder=" " required autofocus>
+                <label for="full-name">Full Name <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-user" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder=" " required >
+                <label for="email">Email Address <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="number" id="phone" name="phone-number" placeholder=" " required>
+                <label for="phone">Phone Number <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-phone" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password" placeholder=" " required >
+                <label for="password">Create your Password <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-lock" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="password" id="confirm-password" name="confirm-password" placeholder=" " required>
+                <label for="confirm-password">Confirm Password <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <p class="password-warning">Password don't match</p>
+            </div>
+             <div class="input-group">
+                <input type="text" id="hotel" name="hotel" placeholder=" " required >
+                <label for="hotel">Hotel Name <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-hotel" aria-hidden="true"></i>
+            </div>
+            <div class="input-field">
+                <input type="checkbox" name="terms" id="terms" required>
+                <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy policy</a> <span class="required-indicator" aria-hidden="true">*</span></label>
+            </div>
+            <button id="create-account">Create Account</button>
+            <h2 style="color: dodgerblue;text-align: center;cursor: pointer;" onclick="backLogin()">Back to Log-In</h2>
+         </section>
+        </main>
+
+    <script src="log-in.js"></script>
+</body>
+</html>

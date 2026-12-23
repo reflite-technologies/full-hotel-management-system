@@ -1,0 +1,1080 @@
+:root {
+  --ink: #172a35;
+  --muted: #687983;
+  --line: #dbe3e7;
+  --surface: #ffffff;
+  --canvas: #f5f7fa;
+  --blue: #1e90ff;
+  --blue-soft: #eaf4ff;
+  --green: #1c8c5c;
+  --green-soft: #ebfaf2;
+  --orange: #d97706;
+  --orange-soft: #fff5df;
+  --red: #c0392b;
+  --red-soft: #ffeae7;
+  --purple: #7c3aed;
+  --shadow: 0 6px 18px rgba(23, 42, 53, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+a { color: inherit; }
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 238px;
+  z-index: 3;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.topbar-actions, .toolbar, .table-controls, .report-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-clock {
+  padding: 7px 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-button, .primary-button, .secondary-button, .sign-out {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.icon-button {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--blue), #164ec7);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(36, 99, 235, 0.15);
+}
+
+.secondary-button {
+  background: #edf1f7;
+  color: var(--ink);
+}
+
+.expense-receipt-button {
+  white-space: nowrap;
+}
+
+.sign-out {
+  background: #fff0ee;
+  color: var(--red);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: 238px;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px;
+  background: #172b4d;
+  color: #fff;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 38px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), #0f4dbe);
+  font-weight: 800;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  padding: 12px 13px;
+  border-radius: 6px;
+  color: #dfeaf7;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: linear-gradient(90deg, rgba(36,99,235,0.18), rgba(15,111,232,0.2));
+  color: #fff;
+}
+
+.accountant-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #335178;
+}
+
+.accountant-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accountant-card small {
+  color: #afbed8;
+  font-size: 0.72rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dashboard-content {
+  margin-left: 238px;
+  padding: 112px 32px 38px;
+}
+
+.dashboard-heading,
+.metric-grid,
+.dashboard-grid,
+.panel,
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto 22px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.dashboard-heading h2 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.dashboard-heading p:last-child {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.metric-card span,
+.metric-card small {
+  display: block;
+  color: var(--muted);
+}
+
+.metric-card strong {
+  display: block;
+  margin: 8px 0 5px;
+  font-size: 1.55rem;
+}
+
+.metric-card small { font-size: 0.75rem; }
+
+.metric-green { border-left-color: var(--green); }
+.metric-orange { border-left-color: var(--orange); }
+.metric-red { border-left-color: var(--red); }
+
+.panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-badge {
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+}
+
+.summary-list,
+.dev-list,
+.task-list {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-item span,
+.dev-list small,
+.task-list small,
+.form-label,
+.filters,
+.note {
+  color: var(--muted);
+}
+
+.summary-item strong { font-size: 1.25rem; }
+
+.table-panel {
+  max-width: 1180px;
+  margin: 0 auto 22px;
+}
+
+.table-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.search-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+th, td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.status-pill,
+.status-badge {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.status-pill.paid,
+.status-badge.paid,
+.payment-status.paid,
+.status.paid {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-pill.pending,
+.status-badge.pending,
+.payment-status.pending,
+.status.pending {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.status-pill.overdue,
+.status-badge.overdue,
+.payment-status.overdue,
+.status.overdue {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-pill.review,
+.status-badge.review,
+.payment-status.review,
+.status.review {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label,
+.form-stack label,
+.form-row label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.form-stack input,
+.form-stack select,
+.form-stack textarea,
+.form-row input,
+.form-row select,
+.form-row textarea {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.form-grid textarea,
+.form-stack textarea,
+.form-row textarea {
+  min-height: 110px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.form-feedback {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: var(--green);
+  font-size: 0.78rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.filters select,
+.filters input,
+.toolbar input,
+.toolbar select {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.accounting-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.summary-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.summary-card strong {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 1.6rem;
+}
+
+.summary-card small {
+  color: var(--muted);
+}
+
+.summary-card.primary { border-top: 4px solid var(--blue); }
+.summary-card.success { border-top: 4px solid var(--green); }
+.summary-card.warning { border-top: 4px solid var(--orange); }
+.summary-card.danger { border-top: 4px solid var(--red); }
+
+.accounting-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+}
+
+.form-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.empty-state {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+body.accountant-panel {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+body.accountant-panel .topbar {
+  inset: 0 0 auto 280px;
+  min-height: 64px;
+  padding: 10px 24px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(20, 40, 55, 0.04);
+}
+
+body.accountant-panel .topbar > div:first-child {
+  min-width: 0;
+}
+
+body.accountant-panel .topbar h1 {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+body.accountant-panel .topbar .eyebrow {
+  margin-bottom: 2px;
+  font-size: 0.62rem;
+}
+
+body.accountant-panel .sidebar {
+  width: 280px;
+  padding: 18px 14px 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+body.accountant-panel .hotel-brand {
+  display: grid;
+  width: 100%;
+  min-height: 126px;
+  flex: 0 0 auto;
+  justify-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 10px;
+  color: var(--ink);
+  background: #f3f6f9;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: center;
+  text-decoration: none;
+}
+
+body.accountant-panel .hotel-brand img {
+  display: block;
+  width: 100%;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(1px 1px 1px #fff);
+}
+
+body.accountant-panel .hotel-brand span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+body.accountant-panel .sidebar nav {
+  gap: 4px;
+}
+
+body.accountant-panel .sidebar nav a {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: var(--muted);
+  border-radius: 6px;
+  font-size: 0.84rem;
+}
+
+body.accountant-panel .sidebar nav a i {
+  width: 18px;
+  color: var(--blue);
+  text-align: center;
+}
+
+body.accountant-panel .sidebar nav a:hover,
+body.accountant-panel .sidebar nav a.active {
+  color: #1874cd;
+  background: var(--blue-soft);
+}
+
+body.accountant-panel .accountant-card {
+  color: var(--ink);
+  border-top-color: var(--line);
+}
+
+body.accountant-panel .accountant-card small {
+  color: var(--muted);
+}
+
+body.accountant-panel .dashboard-content {
+  margin-left: 280px;
+  width: calc(100% - 280px);
+  padding: 92px 28px 36px;
+}
+
+body.accountant-panel .dashboard-heading,
+body.accountant-panel .page-header,
+body.accountant-panel .metric-grid,
+body.accountant-panel .accounting-summary,
+body.accountant-panel .dashboard-grid,
+body.accountant-panel .accounting-grid,
+body.accountant-panel .table-panel {
+  max-width: 1240px;
+}
+
+body.accountant-panel .metric-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+body.accountant-panel .dashboard-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+body.accountant-panel .dashboard-grid > .panel,
+body.accountant-panel .accounting-grid > .panel {
+  width: 100%;
+  margin: 0;
+}
+
+body.accountant-panel .summary-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+body.accountant-panel .summary-item span { min-width: 0; }
+body.accountant-panel .summary-item strong { font-size: clamp(0.9rem, 1.35vw, 1.2rem); }
+body.accountant-panel .report-controls label { white-space: nowrap; }
+
+body.accountant-panel .page-header h1,
+body.accountant-panel .dashboard-heading h2 {
+  color: var(--ink);
+}
+
+body.accountant-panel .panel,
+body.accountant-panel .metric-card,
+body.accountant-panel .summary-card {
+  border-color: var(--line);
+  border-radius: 9px;
+  box-shadow: 0 5px 16px rgba(23, 42, 53, 0.05);
+}
+
+body.accountant-panel .form-grid input:focus,
+body.accountant-panel .form-grid select:focus,
+body.accountant-panel .form-grid textarea:focus,
+body.accountant-panel .form-stack input:focus,
+body.accountant-panel .form-stack select:focus,
+body.accountant-panel .form-stack textarea:focus {
+  outline: 2px solid rgba(30, 144, 255, 0.25);
+  border-color: var(--blue);
+}
+
+body.accountant-panel .notification-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.accountant-panel .notification-option input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--blue);
+}
+
+body.accountant-panel .form-feedback.error {
+  color: var(--red);
+}
+
+body.accountant-panel .page-error {
+  max-width: 1240px;
+  margin: 0 auto 16px;
+  padding: 12px 14px;
+  color: var(--red);
+  background: var(--red-soft);
+  border: 1px solid #f1c8c3;
+  border-radius: 7px;
+}
+
+body.accountant-panel .page-error[hidden] {
+  display: none;
+}
+
+body.accountant-panel[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e5edf5;
+  --muted: #a7b6c4;
+  --line: #35485a;
+  --surface: #1b2835;
+  --canvas: #111a24;
+  --blue-soft: #23394d;
+  --green: #63d297;
+  --green-soft: #19382d;
+  --orange: #ffc064;
+  --orange-soft: #3a2f1e;
+  --red: #ff8d83;
+  --red-soft: #3c2627;
+}
+
+body.accountant-panel[data-theme="dark"] .hotel-brand,
+body.accountant-panel[data-theme="dark"] .form-grid input,
+body.accountant-panel[data-theme="dark"] .form-grid select,
+body.accountant-panel[data-theme="dark"] .form-grid textarea,
+body.accountant-panel[data-theme="dark"] .form-stack input,
+body.accountant-panel[data-theme="dark"] .form-stack select,
+body.accountant-panel[data-theme="dark"] .form-stack textarea,
+body.accountant-panel[data-theme="dark"] .filters select,
+body.accountant-panel[data-theme="dark"] .filters input,
+body.accountant-panel[data-theme="dark"] .toolbar input,
+body.accountant-panel[data-theme="dark"] .toolbar select {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+@media (max-width: 900px) {
+  .metric-grid,
+  .accounting-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .accounting-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-heading,
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 650px) {
+  body.accountant-panel .topbar { inset: 0 0 auto; min-height: 60px; gap: 8px; padding: 8px 14px; }
+  body.accountant-panel .sidebar {
+    inset: 60px 0 auto;
+    width: auto;
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  body.accountant-panel .hotel-brand {
+    width: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+  }
+  body.accountant-panel .hotel-brand img { width: 34px; height: 34px; }
+  body.accountant-panel .hotel-brand span,
+  body.accountant-panel .accountant-card { display: none; }
+  body.accountant-panel .sidebar nav {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    overflow-x: auto;
+  }
+  body.accountant-panel .sidebar nav a { min-height: 38px; flex: 0 0 auto; gap: 7px; padding: 0 9px; font-size: 0.72rem; }
+  body.accountant-panel .sidebar nav a i { width: auto; }
+  body.accountant-panel .dashboard-content { margin-left: 0; width: 100%; padding: 132px 13px 24px; }
+  body.accountant-panel .dashboard-heading,
+  body.accountant-panel .page-header { align-items: flex-start; flex-direction: column; }
+  body.accountant-panel .live-clock { display: none; }
+  body.accountant-panel .topbar h1 { font-size: .95rem; }
+  body.accountant-panel .topbar-actions { flex: 0 0 auto; gap: 6px; }
+  body.accountant-panel .metric-grid,
+  body.accountant-panel .accounting-summary,
+  body.accountant-panel .form-grid,
+  body.accountant-panel .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 470px) {
+  body.accountant-panel .sidebar nav a { width: 40px; justify-content: center; padding: 0; font-size: 0; }
+  body.accountant-panel .sidebar nav a i { font-size: 0.9rem; }
+  body.accountant-panel .metric-grid,
+  body.accountant-panel .accounting-summary,
+  body.accountant-panel .form-grid,
+  body.accountant-panel .form-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+body.accountant-panel .sidebar nav a {
+  transition: color .18s ease, background-color .18s ease;
+}
+
+body.accountant-panel .sidebar nav a.active {
+  box-shadow: inset 3px 0 var(--blue);
+}
+
+body.accountant-panel .metric-card {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+body.accountant-panel .metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23, 42, 53, .09);
+}
+
+body.accountant-panel th {
+  background: var(--canvas);
+  white-space: nowrap;
+}
+
+body.accountant-panel tbody tr:nth-child(even) {
+  background: var(--canvas);
+}
+
+body.accountant-panel tbody tr:hover {
+  background: var(--blue-soft);
+}
+
+body.accountant-panel :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+body.accountant-panel[data-theme="dark"] .secondary-button {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.accountant-panel * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .page-header {
+  align-items: center;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .page-header h1 {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .page-header p:not(.eyebrow) {
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar .search-label {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar input[type="search"] {
+  min-width: 220px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+  margin-bottom: 22px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid > .panel,
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .table-panel > .panel {
+  padding: 22px;
+  border-radius: 12px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .panel-heading {
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .summary-list {
+  gap: 0;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid > .panel:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid > .panel:nth-child(2) .summary-list {
+  flex: 1;
+  align-content: center;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .summary-item {
+  min-height: 52px;
+  padding: 12px 0;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .summary-item strong {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .form-grid {
+  gap: 18px 16px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .form-grid input,
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .form-grid select,
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .form-grid textarea {
+  width: 100%;
+  border-radius: 8px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .table-panel .panel-heading {
+  margin-bottom: 16px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .table-wrapper {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) table {
+  min-width: 720px;
+}
+
+body.accountant-panel[data-page="payments"] #payment-table {
+  min-width: 900px;
+}
+
+body.accountant-panel[data-page="expenses"] #expense-table {
+  min-width: 900px;
+}
+
+body.accountant-panel[data-page="payroll"] #payroll-table {
+  min-width: 820px;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) th {
+  padding: 14px 12px;
+  background: var(--canvas);
+  white-space: nowrap;
+}
+
+body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) td {
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+body.accountant-panel #payment-table th:nth-child(5),
+body.accountant-panel #payment-table td:nth-child(5),
+body.accountant-panel #invoice-table th:nth-child(4),
+body.accountant-panel #invoice-table td:nth-child(4),
+body.accountant-panel #expense-table th:nth-child(5),
+body.accountant-panel #expense-table td:nth-child(5),
+body.accountant-panel #payroll-table th:nth-child(3),
+body.accountant-panel #payroll-table td:nth-child(3),
+body.accountant-panel #payroll-table th:nth-child(4),
+body.accountant-panel #payroll-table td:nth-child(4),
+body.accountant-panel #payroll-table th:nth-child(5),
+body.accountant-panel #payroll-table td:nth-child(5) {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.accountant-panel[data-page="invoices"] #invoice-table td:first-child,
+body.accountant-panel[data-page="expenses"] #expense-table td:first-child,
+body.accountant-panel[data-page="payroll"] #payroll-table td:first-child {
+  font-weight: 750;
+}
+
+body.accountant-panel[data-page="expenses"] .expense-receipt-button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: .76rem;
+}
+
+@media (max-width: 900px) {
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .page-header {
+    align-items: stretch;
+    padding: 17px;
+  }
+
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar,
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar .search-label {
+    width: 100%;
+  }
+
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar .search-label {
+    justify-content: space-between;
+  }
+
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .toolbar input[type="search"] {
+    min-width: 0;
+    flex: 1;
+  }
+
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .accounting-grid > .panel,
+  body.accountant-panel:is([data-page="payments"], [data-page="invoices"], [data-page="expenses"], [data-page="payroll"]) .table-panel > .panel {
+    padding: 17px;
+  }
+}

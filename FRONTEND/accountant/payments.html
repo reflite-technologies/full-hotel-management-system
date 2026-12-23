@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Payments | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="accountant.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="accountant-panel" data-page="payments">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Payments</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Accountant navigation">
+			<a href="dashboard.html">Dashboard</a>
+			<a class="active" href="payments.html">Payments</a>
+			<a href="invoices.html">Invoices</a>
+			<a href="expenses.html">Expenses</a>
+			<a href="payroll.html">Payroll</a>
+			<a href="reports.html">Reports</a>
+			<a href="settings.html">Settings</a>
+		</nav>
+		<div class="accountant-card">
+			<span class="avatar" id="accountant-avatar">A</span>
+			<div>
+				<strong id="accountant-name">Accountant</strong>
+				<small id="accountant-role">Accounting</small>
+			</div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content" style="width: calc(100% - 250px);">
+		<section class="page-header" style="width: calc(100% - 250px);">
+			<div>
+				<p class="eyebrow">Transactions</p>
+				<h1>Payment register</h1>
+				<p>Administrator-panel payments appear here automatically. Use the form for accountant-only entries.</p>
+			</div>
+			<div class="toolbar">
+				<label class="search-label" for="payment-search">Search<input type="search" id="payment-search" placeholder="Guest / invoice"></label>
+			</div>
+		</section>
+
+		<section class="accounting-summary">
+			<article class="summary-card primary"><span>Total received</span><strong>Ksh 1,860,400</strong><small>Current month</small></article>
+			<article class="summary-card success"><span>Paid invoices</span><strong>118</strong><small>Completed</small></article>
+			<article class="summary-card warning"><span>Pending collection</span><strong>Ksh 176,200</strong><small>14 open</small></article>
+			<article class="summary-card danger"><span>Overdue</span><strong>Ksh 68,000</strong><small>4 accounts</small></article>
+		</section>
+
+		<section class="accounting-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Entry</p>
+						<h3>Record payment</h3>
+					</div>
+				</div>
+
+				<form id="payment-form" class="form-stack">
+					<div class="form-grid">
+						<label>Guest name<input type="text" name="guest_name" placeholder="e.g. Grace Wambui" required></label>
+						<label>Invoice number<input type="text" name="invoice_number" placeholder="INV-2048" required></label>
+						<label>Reservation / room<input type="text" name="reservation" placeholder="Suite 205 / Room 301" required></label>
+						<label>Payment date<input type="date" name="payment_date" required></label>
+						<label>Payment method<select name="payment_method" required>
+							<option value="M-Pesa" selected>M-Pesa</option>
+							<option value="Bank transfer">Bank transfer</option>
+							<option value="Cash">Cash</option>
+							<option value="Card">Card</option>
+						</select></label>
+						<label>Amount (KES)<input type="number" name="amount" min="0" step="0.01" placeholder="12000" required></label>
+						<label>Reference number<input type="text" name="reference_number" placeholder="M-PESA TXN" required></label>
+					</div>
+
+					<div class="form-actions">
+						<button type="reset" class="secondary-button">Clear</button>
+						<button type="submit" class="primary-button">Save payment</button>
+					</div>
+					<p class="form-feedback" id="payment-feedback" role="status"></p>
+				</form>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Summary</p>
+						<h3>Collection status</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Current balance</span><strong>Ksh 176,200</strong></li>
+					<li class="summary-item"><span>Booking deposits</span><strong>Ksh 310,000</strong></li>
+					<li class="summary-item"><span>Refund requests</span><strong>03</strong></li>
+					<li class="summary-item"><span>Banked today</span><strong>Ksh 82,500</strong></li>
+				</ul>
+			</article>
+		</section>
+
+		<section class="table-panel" style="width: 100%;margin-left: 0;">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Records</p>
+						<h3>Payment ledger</h3>
+					</div>
+					<div class="table-controls">
+						<label for="payment-status-filter">Status</label>
+						<select id="payment-status-filter">
+							<option value="all">All</option>
+							<option value="received">Received</option>
+							<option value="paid">Paid</option>
+							<option value="partially-paid">Partially paid</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="table-wrapper">
+					<table id="payment-table">
+						<thead>
+							<tr>
+								<th>Guest</th>
+								<th>Invoice / Receipt</th>
+								<th>Date</th>
+								<th>Method</th>
+								<th>Amount</th>
+								<th>Source</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr data-status="paid">
+								<td>Reflex Murunga</td>
+								<td>INV-2041</td>
+								<td>14 Sep 2026</td>
+								<td>M-Pesa</td>
+								<td>Ksh 72,500</td>
+								<td><span class="status-pill paid">Paid</span></td>
+							</tr>
+							<tr data-status="pending">
+								<td>Grace Wambui</td>
+								<td>INV-2043</td>
+								<td>14 Sep 2026</td>
+								<td>Bank transfer</td>
+								<td>Ksh 54,000</td>
+								<td><span class="status-pill pending">Pending</span></td>
+							</tr>
+							<tr data-status="overdue">
+								<td>Daniel Otieno</td>
+								<td>INV-2046</td>
+								<td>11 Sep 2026</td>
+								<td>Cash</td>
+								<td>Ksh 68,000</td>
+								<td><span class="status-pill overdue">Overdue</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script src="accountant.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

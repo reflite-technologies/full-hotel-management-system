@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Hotel</title>
+    <link rel="stylesheet" href="log-in_page.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+      <main class="container">
+        <section class="information" aria-label="About REFLITE">
+            <div class="logo">
+                <img src="../IMAGES/logo.png" alt="REFLITE">
+            </div>
+            <div class="additional-info">
+                <h2>Welcome to our hotel management system.</h2>
+                <h4>Connect. Collaborate. Succeed.</h4>
+                <div class="icons">
+                    <div class="accomodation">
+                        <i class="fas fa-bed" aria-hidden="true"></i>
+                        <p>Accommodation</p>
+                    </div>
+                    <div class="security">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <p>Security</p>
+                    </div>
+                    <div class="easy-management">
+                        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                        <p>Easy Management</p>
+                    </div>
+                    <div class="customer-support">
+                        <i class="fas fa-headset" aria-hidden="true"></i>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+                <div class="more-info">
+                    <i class="fas fa-hotel" aria-hidden="true"></i>
+                    <div class="content">
+                        <h3>One Account, Multiple Hotels</h3>
+                        <p>Register once and access your favorite hotels across different locations.</p>
+                    </div>
+                    <button class="learn-more" type="button">Learn More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </section>
+        <section class="form" aria-labelledby="add-hotel-heading">
+            <h1 id="add-hotel-heading">Add Hotel</h1>
+            <p>Choose M-Pesa or cash. Your hotel will be added after payment confirmation or cash verification and Super Admin approval.</p>
+            <form id="hotel-form">
+            <div class="input-group">
+                <input type="text" id="hotel-name" name="hotel_name" placeholder=" " autocomplete="organization" maxlength="100" required autofocus>
+                <label for="hotel-name">Hotel Name <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-hotel" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="text" id="hotel-location" name="location" placeholder=" " autocomplete="address-level2" maxlength="255" required>
+                <label for="hotel-location">Hotel Location (City, Country) <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" id="hotel-phone" name="hotel_phone_number" placeholder=" " autocomplete="tel" maxlength="32" required>
+                <label for="hotel-phone">Business Phone <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-phone" aria-hidden="true"></i>
+            </div>
+            <div class="subscription-plan-field">
+                <label for="hotel-payment-method">Payment method</label>
+                <select id="hotel-payment-method" name="payment_method" required>
+                    <option value="mpesa" selected>M-Pesa (pay now)</option>
+                    <option value="cash">Cash (Must be verified)</option>
+                </select>
+                <small id="payment-method-hint">An M-Pesa payment request will be sent immediately.</small>
+            </div>
+            <div id="mpesa-payment-phone-field">
+                <div class="input-group">
+                    <input type="tel" id="mpesa-phone" name="mpesa_phone_number" placeholder=" " autocomplete="tel" maxlength="16" required>
+                    <label for="mpesa-phone">M-Pesa Payment Phone <span class="required-indicator" aria-hidden="true">*</span></label>
+                    <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <input type="email" id="hotel-email" name="business_email" placeholder=" " autocomplete="email" maxlength="255" required>
+                <label for="hotel-email">Business Email <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+            </div>
+            <div class="input-group">
+                <input type="url" id="hotel-website" name="website" placeholder=" " autocomplete="url" maxlength="255" required>
+                <label for="hotel-website">Website <span class="required-indicator" aria-hidden="true">*</span></label>
+                <i class="fas fa-globe" aria-hidden="true"></i>
+            </div>
+            <div class="subscription-plan-field">
+                <label for="hotel-plan">Subscription plan</label>
+                <select id="hotel-plan" name="plan_code" required>
+                    <option value="monthly" selected>Monthly — KSh 5,000</option>
+                    <option value="annual">Annual — KSh 50,000</option>
+                    <option value="biennial">24 months — KSh 95,000</option>
+                </select>
+                <small>The hotel is added only after the selected payment is confirmed or verified and a Super Admin approves the registration.</small>
+            </div>
+            <div class="hotel-logo-field">
+                <label for="hotel-logo">Hotel Logo <span class="required-indicator" aria-hidden="true">*</span></label>
+                <input type="file" id="hotel-logo" name="logo" accept="image/png,image/jpeg,image/webp" required>
+                <small>PNG, JPEG or WebP; maximum file size 1.5 MB.</small>
+            </div>
+            <p id="hotel-form-message" class="form-message" role="status" aria-live="polite" hidden></p>
+            <button type="submit" id="submit-hotel">Submit Hotel Registration</button>
+            </form>
+            <p class="back-to-login"><a href="log-in_page.html">Back to Log-In</a></p>
+        </section>
+    </main>
+    <script src="add-hotel.js"></script>
+</body>
+</html>

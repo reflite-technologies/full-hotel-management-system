@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>User Management | REFLITE Super Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="user-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="user-management-body">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <a class="notification user-dashboard-link" href="dashboard.html" aria-label="Go to dashboard">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </a>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Loading profile...</h3>
+                <p class="role"></p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Loading profile...</h3>
+                <p class="email"></p>
+                <p class="role"></p>
+            </div>
+            <div class="buttons">
+                <button class="update-password" type="button">Change Password</button>
+                <button class="log-out" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Log-out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo"><img src="../IMAGES/logo.png" alt="REFLITE" style="filter: drop-shadow(1px 1px 1px #fff);"></div>
+        <nav aria-label="Super admin navigation">
+            <ul>
+                <li><a href="dashboard.html"><i class="fa-solid fa-home" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="hotel-management.html"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Management</a></li>
+                <li><a href="user-management.html" class="active" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Users Management</a></li>
+                <li><a href="reservation-management.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation Management</a></li>
+                <li><a href="payment-finances.html"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Payment &amp; Finances</a></li>
+                <li><a href="reports-analytics.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; Analytics</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><a href="#" id="sidebar-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <h1>Reflite Technologies</h1>
+        <h2>Technology . Creativity . Innovation</h2>
+    </aside>
+
+    <main>
+        <div class="container user-management-page" style="padding-top: 2.5pc;">
+            <section class="banner user-banner" aria-labelledby="user-page-title" >
+                <div class="welcome">
+                    <p class="user-breadcrumb"><a href="dashboard.html">Dashboard</a> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Users</p>
+                    <h1 id="user-page-title"><i class="fa-solid fa-users" aria-hidden="true"></i> User <span>Management</span></h1>
+                    <p>Manage platform accounts, access roles, and hotel assignments.</p>
+                </div>
+                <div class="banner-image" aria-hidden="true">
+                    <img src="../IMAGES/banner-1.jpeg" alt="">
+                    <img src="../IMAGES/banner-2.jpeg" alt="">
+                    <img src="../IMAGES/banner-3.jpeg" alt="">
+                    <img src="../IMAGES/banner-4.jpeg" alt="">
+                </div>
+            </section>
+
+            <p class="user-page-message" role="alert" hidden></p>
+
+            <section class="user-stat-grid" aria-label="User account overview">
+                <article class="user-stat-card">
+                    <span class="user-stat-icon all"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                    <div><p>Total accounts</p><strong id="user-total">--</strong><span>Across REFLITE</span></div>
+                </article>
+                <article class="user-stat-card">
+                    <span class="user-stat-icon admins"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+                    <div><p>Administrators</p><strong id="admin-total">--</strong><span>Admin, hotel admin and super admin</span></div>
+                </article>
+                <article class="user-stat-card">
+                    <span class="user-stat-icon staff"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+                    <div><p>Staff accounts</p><strong id="staff-total">--</strong><span>Hotel operations teams</span></div>
+                </article>
+                <article class="user-stat-card">
+                    <span class="user-stat-icon guests"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                    <div><p>Guest accounts</p><strong id="guest-total">--</strong><span>Guest platform users</span></div>
+                </article>
+            </section>
+
+            <section class="user-directory" aria-labelledby="user-directory-title">
+                <div class="user-directory-heading">
+                    <div>
+                        <p class="user-section-eyebrow">ACCOUNT DIRECTORY</p>
+                        <h2 id="user-directory-title">All users</h2>
+                        <p class="user-directory-description">Search accounts and review roles, contact details, and assigned properties.</p>
+                    </div>
+                    <button class="user-add-button" id="open-add-user" type="button" aria-haspopup="dialog" aria-controls="add-user-modal">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add user
+                    </button>
+                </div>
+
+                <div class="user-directory-toolbar">
+                    <label class="user-search" for="user-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="user-search" type="search" placeholder="Search name, email or phone" autocomplete="off">
+                    </label>
+                    <label class="user-filter-label" for="user-role-filter">Role</label>
+                    <select id="user-role-filter" aria-label="Filter users by role">
+                        <option value="">All roles</option>
+                        <option value="super_admin">Super admin</option>
+                        <option value="admin">Admin</option>
+                        <option value="hotel_admin">Hotel admin</option>
+                        <option value="staff">Staff</option>
+                        <option value="guest">Guest</option>
+                    </select>
+                    <label class="sr-only" for="user-hotel-filter">Filter users by hotel</label>
+                    <select id="user-hotel-filter" aria-label="Filter users by hotel">
+                        <option value="">All hotels</option>
+                        <option value="unassigned">No hotel assigned</option>
+                    </select>
+                    <button class="user-refresh-button" id="refresh-users" type="button">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Refresh</span>
+                    </button>
+                </div>
+
+                <div class="user-table-meta">
+                    <p class="user-results-count" id="user-results-count" aria-live="polite"></p>
+                    <label for="user-page-size">Rows
+                        <select id="user-page-size" aria-label="Users per page">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="user-table-scroll">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">User</th>
+                                <th scope="col">Contact</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Assigned hotel</th>
+                                <th scope="col">Date created</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <tr><td class="user-table-state" colspan="6">Loading user accounts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="user-pagination" aria-label="User list pages">
+                    <span id="user-page-status" aria-live="polite"></span>
+                    <div>
+                        <button id="user-previous-page" type="button" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</button>
+                        <button id="user-next-page" type="button" disabled>Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </nav>
+            </section>
+
+            <section class="user-analytics" aria-labelledby="user-analytics-title">
+                <div class="user-analytics-heading">
+                    <div>
+                        <p class="user-section-eyebrow">ACCOUNT DISTRIBUTION</p>
+                        <h2 id="user-analytics-title">Users by hotel</h2>
+                        <p>Compare account totals and each property's share of platform users.</p>
+                    </div>
+                </div>
+                <div class="user-chart-grid">
+                    <article class="user-chart-card">
+                        <div class="user-chart-heading">
+                            <div>
+                                <h3><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> User share by hotel</h3>
+                                <p>Share of all user accounts, including unassigned accounts</p>
+                            </div>
+                        </div>
+                        <div class="user-donut-layout">
+                            <svg class="user-donut-chart" viewBox="0 0 180 180" role="img" aria-labelledby="user-donut-title user-donut-description">
+                                <title id="user-donut-title">User distribution by hotel</title>
+                                <desc id="user-donut-description">User distribution chart is loading.</desc>
+                                <circle class="user-donut-track" cx="90" cy="90" r="52"></circle>
+                                <g class="user-donut-segments"></g>
+                                <text class="user-donut-total" x="90" y="87">0</text>
+                                <text class="user-donut-caption" x="90" y="106">users</text>
+                            </svg>
+                            <ul class="user-donut-legend" id="user-donut-legend" aria-label="User share by hotel"></ul>
+                        </div>
+                    </article>
+                    <article class="user-chart-card">
+                        <div class="user-chart-heading">
+                            <div>
+                                <h3><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Accounts per hotel</h3>
+                                <p>Number of users assigned to each hotel</p>
+                            </div>
+                        </div>
+                        <ol class="user-hotel-bars" id="user-hotel-bars" aria-label="User account counts by hotel"></ol>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="action-modal-container" id="add-user-modal" hidden>
+        <section class="action-modal user-registration-modal" role="dialog" aria-modal="true" aria-labelledby="add-user-title">
+            <div class="action-modal-header">
+                <div>
+                    <p class="action-modal-eyebrow">USER MANAGEMENT</p>
+                    <h2 id="add-user-title">Add a user</h2>
+                    <p>Create a platform account and assign its access level.</p>
+                </div>
+                <button class="action-modal-close" type="button" aria-label="Close add user dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="add-user-form" class="action-form">
+                <label for="new-user-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="new-user-name" name="name" type="text" maxlength="150" autocomplete="name" required>
+
+                <label for="new-user-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="new-user-email" name="email" type="email" maxlength="255" autocomplete="email" required>
+
+                <label for="new-user-password">Temporary password <span aria-hidden="true">*</span></label>
+                <input id="new-user-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                <p class="user-form-hint">Use at least 8 characters. Share the temporary password securely with the new user.</p>
+
+                <label for="new-user-phone">Phone</label>
+                <input id="new-user-phone" name="phone" type="tel" maxlength="32" autocomplete="tel">
+
+                <label for="new-user-role">Role <span aria-hidden="true">*</span></label>
+                <select id="new-user-role" name="role" required>
+                    <option value="staff">Staff</option>
+                    <option value="hotel_admin">Hotel admin</option>
+                    <option value="admin">Admin</option>
+                    <option value="guest">Guest</option>
+                    <option value="super_admin">Super admin</option>
+                </select>
+
+                <label for="new-user-hotel">Assign to hotel</label>
+                <select id="new-user-hotel" name="hotel_id">
+                    <option value="">No hotel assigned</option>
+                </select>
+                <p class="user-form-hint" id="user-hotel-hint">Choose a property for hotel-specific accounts.</p>
+
+                <p class="action-form-message" role="status" aria-live="polite" hidden></p>
+                <div class="action-form-buttons">
+                    <button class="action-cancel" type="button">Cancel</button>
+                    <button class="action-submit" type="submit">Create user</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="action-modal-container" id="edit-user-modal" hidden>
+        <section class="action-modal user-registration-modal" role="dialog" aria-modal="true" aria-labelledby="edit-user-title">
+            <div class="action-modal-header">
+                <div>
+                    <p class="action-modal-eyebrow">USER MANAGEMENT</p>
+                    <h2 id="edit-user-title">Edit user</h2>
+                    <p>Update this user's contact details, role, or hotel assignment.</p>
+                </div>
+                <button class="action-modal-close" type="button" aria-label="Close edit user dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="edit-user-form" class="action-form">
+                <label for="edit-user-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="edit-user-name" name="name" type="text" maxlength="150" autocomplete="name" required>
+
+                <label for="edit-user-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="edit-user-email" name="email" type="email" maxlength="255" autocomplete="email" required>
+
+                <label for="edit-user-phone">Phone</label>
+                <input id="edit-user-phone" name="phone" type="tel" maxlength="32" autocomplete="tel">
+
+                <label for="edit-user-role">Role <span aria-hidden="true">*</span></label>
+                <select id="edit-user-role" name="role" required>
+                    <option value="staff">Staff</option>
+                    <option value="hotel_admin">Hotel admin</option>
+                    <option value="admin">Admin</option>
+                    <option value="guest">Guest</option>
+                </select>
+
+                <label for="edit-user-hotel">Assign to hotel</label>
+                <select id="edit-user-hotel" name="hotel_id">
+                    <option value="">No hotel assigned</option>
+                </select>
+
+                <p class="user-form-hint">Passwords are not changed from this form.</p>
+                <p class="action-form-message" role="status" aria-live="polite" hidden></p>
+                <div class="action-form-buttons">
+                    <button class="action-cancel" type="button">Cancel</button>
+                    <button class="action-submit" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="action-modal-container" id="view-user-modal" hidden>
+        <section class="action-modal user-details-modal" role="dialog" aria-modal="true" aria-labelledby="view-user-title">
+            <div class="action-modal-header">
+                <div>
+                    <p class="action-modal-eyebrow">ACCOUNT PROFILE</p>
+                    <h2 id="view-user-title">User details</h2>
+                    <p>Account information and hotel assignment.</p>
+                </div>
+                <button class="action-modal-close" type="button" aria-label="Close user details">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <dl class="user-detail-grid" id="user-detail-grid"></dl>
+            <div class="action-form-buttons user-detail-actions">
+                <button class="action-cancel" type="button">Close</button>
+            </div>
+        </section>
+    </div>
+    <script src="user-management.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

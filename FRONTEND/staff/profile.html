@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa"><title>My Profile | REFLITE</title>
+  <link rel="stylesheet" href="staff.css"><link rel="shortcut icon" href="../IMAGES/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="staff-panel" data-page="profile">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+  <header class="staff-topbar"><div class="topbar-title"><span class="dashboard-eyebrow">REFLITE HOTEL</span><h1>My Profile</h1></div><div class="topbar-actions"><span class="live-clock" id="live-clock">--:--:--</span><button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button class="sign-out" id="sign-out" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Sign out</span></button></div></header>
+  <aside class="staff-sidebar"><a class="staff-brand" href="dashboard.html"><img src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span>Reflite Hotel</span></a><nav aria-label="Staff navigation">
+    <a href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Dashboard</a><a href="tasks.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Tasks</a><a href="schedule.html"><i class="fa-regular fa-calendar" aria-hidden="true"></i>Schedule</a><a href="attendance.html"><i class="fa-regular fa-clock" aria-hidden="true"></i>Attendance</a><a class="active" aria-current="page" href="profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i>Profile</a><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a>
+  </nav><div class="staff-identity"><span class="avatar" id="staff-avatar">S</span><span><strong id="staff-name">Staff member</strong><small id="staff-role">Hotel staff</small></span></div></aside>
+  <main class="staff-main"><div class="staff-container">
+    <section class="staff-welcome"><div><p class="dashboard-eyebrow">TEAM MEMBER</p><h2>Personal details</h2><p>Keep your contact information and emergency contact up to date.</p></div><button type="button" class="secondary-button" id="refresh-dashboard"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button></section>
+    <p class="staff-error" id="staff-error" role="alert" hidden></p>
+    <section class="staff-grid">
+      <article class="staff-card-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">IDENTITY</p><h3>My information</h3></div></div>
+        <form id="profile-form" class="staff-form">
+          <label>Full name<input name="name" maxlength="150" required></label><label>Work email<input name="email" type="email" readonly aria-readonly="true"></label><label>Phone number<input name="phone" type="tel" maxlength="40"></label><label>Date of birth<input name="date_of_birth" type="date"></label>
+          <label class="full-width">Home address<textarea name="address" rows="3" maxlength="255"></textarea></label>
+          <label>Emergency contact name<input name="emergency_contact_name" maxlength="150"></label><label>Emergency contact phone<input name="emergency_contact_phone" type="tel" maxlength="40"></label>
+          <div class="form-actions full-width"><button type="reset" class="secondary-button">Reset</button><button type="submit" class="primary-button">Save profile</button></div><p class="form-feedback full-width" id="profile-feedback" role="status"></p>
+        </form>
+      </article>
+      <article class="staff-card-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">WORK PROFILE</p><h3>Employment details</h3></div></div><div class="summary-list">
+        <div><span>Employee ID</span><strong id="profile-employee-code">—</strong></div><div><span>Job title</span><strong id="profile-job-title">—</strong></div><div><span>Department</span><strong id="profile-department">—</strong></div><div><span>Shift pattern</span><strong id="profile-shift-pattern">—</strong></div>
+      </div><p class="helper-text">For changes to your job title, department, or shift pattern, contact your hotel administrator.</p></article>
+    </section>
+  </div></main><script src="staff.js" defer></script>
+</body>
+</html>

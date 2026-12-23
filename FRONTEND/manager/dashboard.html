@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manager Dashboard | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="manager.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="manager-panel" data-page="dashboard">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Manager Dashboard</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard" title="Refresh dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Manager navigation">
+			<a class="active" href="dashboard.html">Dashboard</a>
+			<a href="operations.html">Operations</a>
+			<a href="reservations.html">Reservations</a>
+			<a href="staff.html">Staff</a>
+			<a href="reports.html">Reports</a>
+			<a href="settings.html">Settings</a>
+		</nav>
+		<div class="manager-card">
+			<span class="avatar" id="manager-avatar">M</span>
+			<div><strong id="manager-name">Hotel Manager</strong><small id="manager-role">Manager</small></div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content">
+		<section class="dashboard-heading">
+			<div><p class="eyebrow" id="manager-date"></p><h2 id="manager-welcome">Welcome, Manager</h2><p>Here is the current operating picture for the hotel.</p></div>
+			<div class="report-controls" id="dashboard-report-controls">
+				<label for="report-date">Report date</label>
+				<input type="date" id="report-date">
+				<button type="button" class="primary-button" id="generate-report">Generate report</button>
+			</div>
+		</section>
+
+		<section class="metric-grid" aria-label="Hotel performance summary">
+			<article class="metric-card metric-blue"><span>Occupancy rate</span><strong id="manager-occupancy">—</strong><small>Occupied rooms today</small></article>
+			<article class="metric-card metric-green"><span>Today's revenue</span><strong id="manager-revenue">—</strong><small>Payments recorded today</small></article>
+			<article class="metric-card metric-orange"><span>Arrivals today</span><strong id="manager-arrivals">—</strong><small id="manager-pending-arrivals">Pending check-in</small></article>
+			<article class="metric-card metric-red"><span>Open issues</span><strong id="manager-issues">—</strong><small>Maintenance rooms and open tasks</small></article>
+		</section>
+
+		<section class="dashboard-grid" id="operations">
+			<article class="panel occupancy-panel">
+				<div class="panel-heading"><div><p class="eyebrow">Performance</p><h3>Occupancy overview</h3></div><span class="panel-badge">This month</span></div>
+				<div class="occupancy-number"><strong id="occupancy-value">—</strong><span>occupied</span></div>
+				<div class="progress-track"><span id="occupancy-progress"></span></div>
+				<div class="occupancy-legend"><span><i class="dot blue"></i>Occupied <b id="occupied-room-count">0</b></span><span><i class="dot gray"></i>Ready <b id="ready-room-count">0</b></span><span><i class="dot orange"></i>Maintenance <b id="maintenance-room-count">0</b></span></div>
+				<label class="target-control" for="occupancy-target">Occupancy target <output id="target-value">85%</output><input type="range" id="occupancy-target" min="50" max="100" value="85"></label>
+			</article>
+			<article class="panel" id="staff">
+				<div class="panel-heading"><div><p class="eyebrow">People</p><h3>Staff on duty</h3></div><a href="#staff-list">View roster</a></div>
+				<div class="staff-summary"><strong id="staff-active-count">0 <small>active staff</small></strong><strong class="warning-text" id="staff-leave-count">0 <small>on leave</small></strong><strong class="success-text" id="staff-duty-count">0 <small>on duty today</small></strong></div>
+				<div class="staff-list" id="staff-list">
+					<p class="empty-state">Loading staff roster…</p>
+				</div>
+			</article>
+		</section>
+
+		<section class="panel reservations-panel" id="reservations">
+			<div class="panel-heading"><div><p class="eyebrow">Guest flow</p><h3>Today's reservations</h3></div><div class="table-controls"><label for="reservation-status">Status</label><select id="reservation-status"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option></select><label class="search-label" for="reservation-search">Search<input type="search" id="reservation-search" placeholder="Guest or room"></label></div></div>
+			<div class="table-wrapper"><table id="reservations-table"><thead><tr><th>Guest</th><th>Room</th><th>Arrival</th><th>Departure</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+				<tr><td class="empty-state" colspan="6">Loading reservations…</td></tr>
+			</tbody></table><p class="empty-state" id="no-reservations" hidden>No reservations match the selected filters.</p></div>
+		</section>
+
+		<section class="dashboard-grid lower-grid">
+			<article class="panel" id="dashboard-tasks"><div class="panel-heading"><div><p class="eyebrow">Attention</p><h3>Operations checklist</h3></div><span class="panel-badge" id="dashboard-open-tasks">0 open</span></div><ul class="task-list" id="task-list"><li class="empty-state">Loading tasks…</li></ul></article>
+			<article class="panel" id="settings"><div class="panel-heading"><div><p class="eyebrow">Communication</p><h3>Post an announcement</h3></div></div><form id="announcement-form" class="announcement-form"><label for="announcement-message">Message</label><textarea id="announcement-message" rows="3" placeholder="Share an update with the operations team" required maxlength="1000"></textarea><div><label for="announcement-audience">Audience</label><select id="announcement-audience"><option>All staff</option><option>Front desk</option><option>Housekeeping</option><option>Restaurant</option><option>Kitchen</option><option>Security</option><option>Maintenance</option></select><button type="submit" class="primary-button">Post announcement</button></div></form><p class="form-feedback" id="announcement-feedback" role="status"></p><ul class="announcement-list" id="announcement-list"></ul></article>
+		</section>
+	</main>
+	<script src="manager.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

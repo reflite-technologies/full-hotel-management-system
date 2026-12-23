@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Guest Settings | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="guest.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<div class="container">
+		<div class="modal-container" id="modal-container" aria-hidden="true">
+			<div class="notification-modal" id="notification-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="notification-title">
+				<div class="modal-header">
+					<button type="button" class="close" id="close-notifications" aria-label="Close notifications">&times;</button>
+					<h2 id="notification-title">Notifications</h2>
+				</div>
+				<div class="notification-content">
+					<div class="content read"><p>Your settings notifications will appear here.</p><div class="meta"><span>Guest Portal</span></div></div>
+				</div>
+			</div>
+		</div>
+
+		<header>
+			<div class="title"><h1 id="guest-hotel-name">REFLITE HOTEL</h1><span class="time">Guest Portal</span></div>
+			<div class="action">
+				<button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+				<button type="button" class="notification" id="notification-button" aria-label="Open notifications">&#128276; <span class="not-count">0</span></button>
+				<button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+			</div>
+		</header>
+
+		<aside>
+			<div class="guest-hotel-brand">
+				<img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);">
+			</div>
+			<nav>
+				<ul>
+					<li><a href="dashboard.html">Dashboard</a></li>
+					<li><a href="rooms.html">Rooms</a></li>
+					<li><a href="reservations.html">My Reservations</a></li>
+					<li><a href="payments.html">Payments</a></li>
+					<li><a href="services.html">Services</a></li>
+					<li><a href="profile.html">Profile</a></li>
+					<li class="active"><a href="settings.html">Settings</a></li>
+				</ul>
+			</nav>
+		</aside>
+
+		<main class="settings-page">
+			<div class="settings-header">
+				<div>
+					<h1>Guest Settings</h1>
+					<p>Choose how the hotel portal works for you.</p>
+				</div>
+				<a class="back-link" href="dashboard.html">Back to Dashboard</a>
+			</div>
+
+			<form id="settings-form" class="settings-workspace">
+				<section class="settings-section">
+					<div class="settings-section-heading"><h2>Language and display</h2><p>Set your preferred portal experience.</p></div>
+					<div class="settings-page-grid">
+						<div class="settings-field"><label for="settings-language">Language</label><select id="settings-language" name="language"><option value="English" selected>English</option><option value="Swahili">Swahili</option></select></div>
+						<div class="settings-field"><label for="settings-timezone">Time zone</label><select id="settings-timezone" name="timezone"><option value="Africa/Nairobi" selected>Africa/Nairobi</option><option value="Africa/Kampala">Africa/Kampala</option><option value="UTC">UTC</option></select></div>
+						<div class="settings-field"><label for="settings-date-format">Date format</label><select id="settings-date-format" name="date_format"><option value="DD/MM/YYYY" selected>DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div>
+						<div class="settings-field"><label for="settings-theme">Display theme</label><select id="settings-theme" name="theme"><option value="light" selected>Light</option><option value="dark">Dark</option></select></div>
+					</div>
+				</section>
+
+				<section class="settings-section">
+					<div class="settings-section-heading"><h2>Notifications</h2><p>Choose the updates you want to receive.</p></div>
+					<div class="settings-toggle-list">
+						<label class="settings-toggle"><span><strong>Reservation updates</strong><small>Receive booking confirmations and changes.</small></span><input type="checkbox" name="reservation_notifications" checked></label>
+						<label class="settings-toggle"><span><strong>Payment reminders</strong><small>Get reminders about balances and receipts.</small></span><input type="checkbox" name="payment_notifications" checked></label>
+						<label class="settings-toggle"><span><strong>Service updates</strong><small>Know when a service request is accepted or completed.</small></span><input type="checkbox" name="service_notifications" checked></label>
+						<label class="settings-toggle"><span><strong>Hotel offers</strong><small>Receive occasional offers and seasonal updates.</small></span><input type="checkbox" name="marketing_notifications"></label>
+					</div>
+				</section>
+
+				<section class="settings-section">
+					<div class="settings-section-heading"><h2>Privacy and security</h2><p>Manage how your account behaves on shared devices.</p></div>
+					<div class="settings-page-grid">
+						<div class="settings-field"><label for="settings-session-timeout">Session timeout</label><select id="settings-session-timeout" name="session_timeout"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select></div>
+						<div class="settings-field"><label for="settings-default-page">Default page after sign-in</label><select id="settings-default-page" name="default_page"><option value="dashboard.html" selected>Dashboard</option><option value="reservations.html">My Reservations</option><option value="services.html">Services</option></select></div>
+					</div>
+					<div class="settings-toggle-list settings-toggle-list-spaced">
+						<label class="settings-toggle"><span><strong>Remember this device</strong><small>Keep your guest portal preferences on this browser.</small></span><input type="checkbox" name="remember_device" checked></label>
+					</div>
+				</section>
+
+				<div class="settings-form-actions">
+					<button type="reset" class="secondary-action">Reset</button>
+					<button type="submit" class="primary-action">Save Settings</button>
+				</div>
+			</form>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

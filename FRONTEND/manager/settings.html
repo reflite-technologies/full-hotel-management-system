@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manager Settings | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="manager.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="manager-panel" data-page="settings">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Settings</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Manager navigation">
+			<a href="dashboard.html">Dashboard</a>
+			<a href="operations.html">Operations</a>
+			<a href="reservations.html">Reservations</a>
+			<a href="staff.html">Staff</a>
+			<a href="reports.html">Reports</a>
+			<a class="active" href="settings.html">Settings</a>
+		</nav>
+		<div class="manager-card">
+			<span class="avatar" id="manager-avatar">M</span>
+			<div><strong id="manager-name">Hotel Manager</strong><small id="manager-role">Manager</small></div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content manager-settings-page">
+		<p class="manager-error" id="manager-error" role="alert" hidden></p>
+		<section class="dashboard-heading">
+			<div><p class="eyebrow">Control center</p><h2>Manager preferences</h2><p>Configure your operational settings, alerts, and access controls.</p></div>
+		</section>
+
+		<section class="reservation-form-panel">
+			<article class="panel">
+				<div class="panel-heading"><div><p class="eyebrow">Profile</p><h3>Account settings</h3></div><span class="panel-badge">Manager access</span></div>
+				<form id="manager-settings-form" class="operations-task-form">
+					<div class="manager-form-grid">
+						<label>Full name *<input type="text" name="manager_name" value="" maxlength="150" required></label>
+						<label>Job title *<input type="text" name="job_title" value="Hotel Manager" maxlength="100" required></label>
+						<label>Email *<input type="email" name="email" value="" maxlength="255" required></label>
+						<label>Phone *<input type="tel" name="phone" value="" maxlength="40" required></label>
+						<label>Time zone<select name="timezone" id="manager-timezone">
+							<option selected>Africa/Nairobi</option>
+							<option>Africa/Kampala</option>
+							<option>UTC</option>
+						</select></label>
+						<label>Currency<input type="text" name="currency" id="manager-currency" value="KES" readonly></label>
+						<label>Default check-in time<input type="time" name="checkin_time" value="14:00"></label>
+						<label>Default check-out time<input type="time" name="checkout_time" value="11:00"></label>
+					</div>
+					<div class="manager-form-actions">
+						<button type="reset" class="secondary-button">Reset</button>
+						<button type="submit" class="primary-button">Save settings</button>
+					</div>
+					<p class="form-feedback" id="settings-feedback" role="status"></p>
+				</form>
+			</article>
+		</section>
+
+		<section class="dashboard-grid lower-grid">
+			<article class="panel">
+				<div class="panel-heading"><div><p class="eyebrow">Alerts</p><h3>Notification preferences</h3></div></div>
+				<div class="settings-toggle-list">
+					<label class="settings-toggle"><span><strong>Reservation alerts</strong><small>New bookings and check-in reminders.</small></span><input type="checkbox" name="reservation_alerts"></label>
+					<label class="settings-toggle"><span><strong>Maintenance notifications</strong><small>Urgent room or equipment issues.</small></span><input type="checkbox" name="maintenance_alerts"></label>
+					<label class="settings-toggle"><span><strong>Staff attendance updates</strong><small>Late arrivals and absence alerts.</small></span><input type="checkbox" name="attendance_alerts"></label>
+					<label class="settings-toggle"><span><strong>Daily performance summary</strong><small>Email recap every evening.</small></span><input type="checkbox" name="daily_summary"></label>
+				</div>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading"><div><p class="eyebrow">Security</p><h3>Operational controls</h3></div></div>
+				<div class="manager-form-grid">
+					<label>Auto-approve room ready status<select name="auto_approve_room_status">
+						<option>Enabled</option>
+						<option>Manual review</option>
+					</select></label>
+					<label>Maintenance escalation threshold<select name="maintenance_escalation_threshold">
+						<option>2 hours</option>
+						<option selected>4 hours</option>
+						<option>8 hours</option>
+					</select></label>
+					<label>Daily report schedule<select name="daily_report_schedule">
+						<option selected>7:00 AM</option>
+						<option>9:00 AM</option>
+						<option>12:00 PM</option>
+					</select></label>
+					<label>Two-factor authentication<select name="two_factor_authentication">
+						<option selected>Required</option>
+						<option>Optional</option>
+					</select></label>
+					<label>Data retention period<select name="data_retention_period">
+						<option selected>12 months</option>
+						<option>24 months</option>
+						<option>36 months</option>
+					</select></label>
+					<label>Backup frequency<select name="backup_frequency">
+						<option selected>Daily</option>
+						<option>Weekly</option>
+						<option>Monthly</option>
+					</select></label>
+				</div>
+			</article>
+		</section>
+
+		<section class="reservation-form-panel">
+			<article class="panel">
+				<div class="panel-heading"><div><p class="eyebrow">Password</p><h3>Security update</h3></div></div>
+				<form id="manager-password-form">
+					<div class="manager-form-grid">
+						<label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+						<label>New password<input type="password" name="new_password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+						<label>Confirm password<input type="password" name="confirm_password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+					</div>
+					<div class="manager-form-actions">
+						<button type="reset" class="secondary-button">Clear</button>
+						<button type="submit" class="primary-button">Update password</button>
+					</div>
+					<p class="form-feedback" id="password-feedback" role="status"></p>
+				</form>
+			</article>
+		</section>
+	</main>
+	<script src="manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Payment &amp; Finances | REFLITE Super Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="payments-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="finance-body">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <a class="notification" href="dashboard.html" aria-label="Go to dashboard">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </a>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="email">Administrator account</p>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="buttons">
+                <button class="log-out" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Log-out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo"><img src="../IMAGES/logo.png" alt="REFLITE" style="filter: drop-shadow(1px 1px 1px #fff);"></div>
+        <nav aria-label="Super admin navigation">
+            <ul>
+                <li><a href="dashboard.html"><i class="fa-solid fa-home" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="hotel-management.html"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Management</a></li>
+                <li><a href="user-management.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Users Management</a></li>
+                <li><a href="reservation-management.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation Management</a></li>
+                <li><a href="payment-finances.html" class="active" aria-current="page"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Payment &amp; Finances</a></li>
+                <li><a href="reports-analytics.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; Analytics</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><a href="../LOG-IN%20PAGE/log-in_page.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <h1>Reflite Technologies</h1>
+        <h2>Technology . Creativity . Innovation</h2>
+    </aside>
+
+    <main>
+        <div class="container finance-page">
+            <section class="finance-banner" aria-labelledby="finance-page-title">
+                <div>
+                    <p class="finance-breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Payments &amp; Finances</p>
+                    <h1 id="finance-page-title"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Payments &amp; <span>Finances</span></h1>
+                    <p>Track hotel reservation and subscription payments, collections, refunds, and approvals.</p>
+                </div>
+                <div class="finance-banner-icon" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></div>
+            </section>
+
+            <p class="finance-message" id="finance-message" role="status" aria-live="polite" hidden></p>
+
+            <section class="finance-stat-grid" aria-label="Payment summary">
+                <article class="finance-stat-card">
+                    <span class="finance-stat-icon transactions"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+                    <div><p>Transactions</p><strong id="finance-kpi-count">—</strong><span>Matching current filters</span></div>
+                </article>
+                <article class="finance-stat-card">
+                    <span class="finance-stat-icon collected"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
+                    <div><p>Collected</p><strong id="finance-kpi-collected">—</strong><span>Successful payments</span></div>
+                </article>
+                <article class="finance-stat-card">
+                    <span class="finance-stat-icon pending"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                    <div><p>Pending</p><strong id="finance-kpi-pending">—</strong><span>Awaiting payment</span></div>
+                </article>
+                <article class="finance-stat-card">
+                    <span class="finance-stat-icon refunded"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
+                    <div><p>Refunded</p><strong id="finance-kpi-refunded">—</strong><span>Refund amount recorded</span></div>
+                </article>
+            </section>
+
+            <section class="finance-directory" aria-labelledby="payments-directory-title">
+                <div class="finance-directory-heading">
+                    <div>
+                        <p class="finance-eyebrow">PAYMENT ACTIVITY</p>
+                        <h2 id="payments-directory-title">Transactions</h2>
+                        <p>Subscription payments appear with reservation payments. Approve confirmed M-Pesa subscription payments here.</p>
+                    </div>
+                    <div class="finance-heading-actions">
+                        <button class="finance-button secondary" id="finance-refresh" type="button">
+                            <i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh
+                        </button>
+                        <button class="finance-button primary" id="finance-export" type="button" disabled>
+                            <i class="fa-solid fa-download" aria-hidden="true"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="finance-toolbar">
+                    <label class="finance-search" for="finance-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="finance-search" type="search" placeholder="Search reference, hotel, plan or payment" autocomplete="off">
+                    </label>
+                    <label class="sr-only" for="finance-hotel">Filter by hotel</label>
+                    <select id="finance-hotel"><option value="">All hotels</option></select>
+                    <label class="sr-only" for="finance-status">Filter by payment status</label>
+                    <select id="finance-status">
+                        <option value="">All statuses</option>
+                        <option value="paid">Paid</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                        <option value="refunded">Refunded</option>
+                        <option value="partially_refunded">Partially refunded</option>
+                    </select>
+                    <label class="sr-only" for="finance-method">Filter by payment method</label>
+                    <select id="finance-method">
+                        <option value="">All methods</option>
+                        <option value="card">Card</option>
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank transfer</option>
+                        <option value="mobile_money">Mobile money</option>
+                        <option value="other">Other</option>
+                        <option value="mpesa">M-Pesa</option>
+                    </select>
+                    <label class="finance-date-filter" for="finance-date-from">
+                        <span class="sr-only">Payment date from</span>
+                        <input id="finance-date-from" type="date" aria-label="Payment date from">
+                    </label>
+                    <label class="finance-date-filter" for="finance-date-to">
+                        <span class="sr-only">Payment date to</span>
+                        <input id="finance-date-to" type="date" aria-label="Payment date to">
+                    </label>
+                </div>
+
+                <div class="finance-table-meta">
+                    <p id="finance-table-summary" role="status" aria-live="polite">Loading payments…</p>
+                    <label for="finance-page-size">Rows
+                        <select id="finance-page-size">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="finance-table-scroll">
+                    <table class="finance-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Payment</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Reservation / plan</th>
+                                <th scope="col">Guest / M-Pesa number</th>
+                                <th scope="col">Property</th>
+                                <th scope="col">Method</th>
+                                <th scope="col">Reference</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Amount</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="finance-table-body">
+                            <tr><td class="finance-table-state" colspan="10">Loading payment records…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="finance-pagination" aria-label="Payment list pages">
+                    <span id="finance-page-info">Page — of —</span>
+                    <div>
+                        <button id="finance-previous" class="finance-button secondary" type="button" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</button>
+                        <button id="finance-next" class="finance-button secondary" type="button" disabled>Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </nav>
+            </section>
+
+            <section class="finance-insights" aria-label="Financial analytics">
+                <article class="finance-insight-card">
+                    <div class="finance-insight-heading">
+                        <div><p class="finance-eyebrow">COLLECTIONS</p><h2>Payment trends</h2></div>
+                        <span class="finance-insight-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="finance-chart" id="finance-trend-chart" role="img" aria-label="Daily successful payment totals">Loading payment trends…</div>
+                </article>
+                <article class="finance-insight-card">
+                    <div class="finance-insight-heading">
+                        <div><p class="finance-eyebrow">TRANSACTION BREAKDOWN</p><h2>Payment status</h2></div>
+                        <span class="finance-insight-icon status"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="finance-chart status-chart" id="finance-status-chart" role="img" aria-label="Payment status distribution">Loading payment status…</div>
+                </article>
+                <article class="finance-insight-card finance-method-card">
+                    <div class="finance-insight-heading">
+                        <div><p class="finance-eyebrow">PAYMENT CHANNELS</p><h2>Payment methods</h2></div>
+                        <span class="finance-insight-icon methods"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="finance-method-chart" id="finance-method-chart" aria-label="Successful payment totals by method">Loading payment methods…</div>
+                </article>
+            </section>
+        </div>
+    </main>
+    <script src="payment-finances.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

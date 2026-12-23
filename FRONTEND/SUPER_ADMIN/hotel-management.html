@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Hotel Management | REFLITE Super Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hotel-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="hotel-management-body">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <a class="notification hotel-dashboard-link" href="dashboard.html" aria-label="Go to dashboard">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </a>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Loading profile...</h3>
+                <p class="role"></p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Loading profile...</h3>
+                <p class="email"></p>
+                <p class="role"></p>
+            </div>
+            <div class="buttons">
+                <button class="update-password" type="button">Change Password</button>
+                <button class="log-out" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Log-out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo"><img src="../IMAGES/logo.png" alt="REFLITE" style="filter: drop-shadow(1px 1px 1px #fff);"></div>
+        <nav aria-label="Super admin navigation">
+            <ul>
+                <li><a href="dashboard.html"><i class="fa-solid fa-home" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="hotel-management.html" class="active" aria-current="page"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Management</a></li>
+                <li><a href="user-management.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Users Management</a></li>
+                <li><a href="reservation-management.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation Management</a></li>
+                <li><a href="payment-finances.html"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Payment &amp; Finances</a></li>
+                <li><a href="reports-analytics.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; Analytics</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><a href="#" id="sidebar-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <h1>Reflite Technologies</h1>
+        <h2>Technology . Creativity . Innovation</h2>
+    </aside>
+
+    <main>
+        <div class="container hotel-management-page" style="padding-top: 1pc;">
+            <section class="banner hotel-banner" aria-labelledby="hotel-page-title">
+                <div class="welcome">
+                    <p class="hotel-breadcrumb"><a href="dashboard.html">Dashboard</a> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Hotels</p>
+                    <h1 id="hotel-page-title"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel <span>Management</span></h1>
+                    <p>Manage your properties, contact details, and platform activity.</p>
+                </div>
+                <div class="banner-image" aria-hidden="true">
+                    <img src="../IMAGES/banner-1.jpeg" alt="">
+                    <img src="../IMAGES/banner-2.jpeg" alt="">
+                    <img src="../IMAGES/banner-3.jpeg" alt="">
+                    <img src="../IMAGES/banner-4.jpeg" alt="">
+                </div>
+            </section>
+
+            <p class="hotel-page-message" role="alert" hidden></p>
+
+            <section class="hotel-stat-grid" aria-label="Hotel portfolio overview">
+                <article class="hotel-stat-card">
+                    <span class="hotel-stat-icon hotels"><i class="fa-solid fa-hotel" aria-hidden="true"></i></span>
+                    <div><p>Total properties</p><strong id="hotel-total">--</strong><span>Registered on REFLITE</span></div>
+                </article>
+                <article class="hotel-stat-card">
+                    <span class="hotel-stat-icon rooms"><i class="fa-solid fa-door-open" aria-hidden="true"></i></span>
+                    <div><p>Total rooms</p><strong id="room-total">--</strong><span>Across all properties</span></div>
+                </article>
+                <article class="hotel-stat-card">
+                    <span class="hotel-stat-icon reservations"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+                    <div><p>Reservations</p><strong id="reservation-total">--</strong><span>Across all properties</span></div>
+                </article>
+                <article class="hotel-stat-card">
+                    <span class="hotel-stat-icon profiles"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+                    <div><p>Complete contacts</p><strong id="contact-total">--</strong><span>Email and phone provided</span></div>
+                </article>
+            </section>
+
+            <section class="hotel-directory hotel-registration-queue" aria-labelledby="registration-queue-title">
+                <div class="hotel-directory-heading">
+                    <div>
+                        <p class="hotel-section-eyebrow">PAYMENT &amp; REGISTRATION REVIEW</p>
+                        <h2 id="registration-queue-title">New hotel registrations</h2>
+                        <p class="hotel-directory-description">Confirm the M-Pesa receipt or cash received before approval. Direct cash confirmations require an external receipt/reference and generate a printable REFLITE receipt.</p>
+                    </div>
+                    <button class="hotel-refresh-button" id="refresh-registrations" type="button">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Refresh registrations</span>
+                    </button>
+                </div>
+                <p class="hotel-results-count" id="registration-results-count" aria-live="polite"></p>
+                <div class="hotel-table-scroll">
+                    <table class="hotel-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Hotel</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Plan &amp; amount</th>
+                                <th scope="col">Payment method</th>
+                                <th scope="col">Payment details</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registration-table-body">
+                            <tr><td class="hotel-table-state" colspan="7">Loading registrations...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="hotel-directory" aria-labelledby="hotel-directory-title">
+                <div class="hotel-directory-heading">
+                    <div>
+                        <p class="hotel-section-eyebrow">PROPERTY DIRECTORY</p>
+                        <h2 id="hotel-directory-title">All hotels</h2>
+                        <p class="hotel-directory-description">Review property profiles, operations, and contact information.</p>
+                    </div>
+                    <button class="hotel-add-button" id="open-add-hotel" type="button" aria-haspopup="dialog" aria-controls="add-hotel-modal">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Register new hotel
+                    </button>
+                </div>
+
+                <div class="hotel-directory-toolbar">
+                    <label class="hotel-search" for="hotel-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="hotel-search" type="search" placeholder="Search hotel, location or contact" autocomplete="off">
+                    </label>
+                    <label class="hotel-sort-label" for="hotel-sort">Sort by</label>
+                    <select id="hotel-sort">
+                        <option value="newest">Recently added</option>
+                        <option value="name">Hotel name</option>
+                        <option value="rooms">Most rooms</option>
+                        <option value="reservations">Most reservations</option>
+                    </select>
+                    <button class="hotel-refresh-button" id="refresh-hotels" type="button">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Refresh</span>
+                    </button>
+                </div>
+
+                <p class="hotel-results-count" id="hotel-results-count" aria-live="polite"></p>
+                <div class="hotel-table-scroll">
+                    <table class="hotel-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Contact details</th>
+                                <th scope="col">Rooms</th>
+                                <th scope="col">Reservations</th>
+                                <th scope="col">Date added</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hotel-table-body">
+                            <tr><td class="hotel-table-state" colspan="7">Loading hotel portfolio...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="hotel-analytics" aria-labelledby="hotel-analytics-title">
+                <div class="hotel-analytics-heading">
+                    <div>
+                        <p class="hotel-section-eyebrow">PORTFOLIO INSIGHTS</p>
+                        <h2 id="hotel-analytics-title">Hotel performance</h2>
+                        <p>Reservation trends and property-level activity across your portfolio.</p>
+                    </div>
+                </div>
+                <p class="hotel-chart-message" id="hotel-chart-message" role="status" hidden></p>
+                <div class="hotel-chart-grid">
+                    <article class="hotel-chart-card hotel-trend-card">
+                        <div class="hotel-chart-card-heading">
+                            <div>
+                                <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reservation trend</h3>
+                                <p>Monthly bookings over the last six months</p>
+                            </div>
+                        </div>
+                        <svg class="hotel-trend-chart" viewBox="0 0 600 230" role="img" aria-labelledby="hotel-trend-title hotel-trend-description">
+                            <title id="hotel-trend-title">Monthly hotel reservations</title>
+                            <desc id="hotel-trend-description">Reservation totals by month for the last six months.</desc>
+                            <defs>
+                                <linearGradient id="hotel-trend-fill" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#1685ee" stop-opacity=".22"></stop>
+                                    <stop offset="100%" stop-color="#1685ee" stop-opacity=".02"></stop>
+                                </linearGradient>
+                            </defs>
+                            <g class="hotel-trend-grid"></g>
+                            <g class="hotel-trend-labels"></g>
+                            <path class="hotel-trend-area"></path>
+                            <path class="hotel-trend-line"></path>
+                            <g class="hotel-trend-points"></g>
+                        </svg>
+                    </article>
+                    <article class="hotel-chart-card">
+                        <div class="hotel-chart-card-heading">
+                            <div>
+                                <h3><i class="fa-solid fa-ranking-star" aria-hidden="true"></i> Reservations by hotel</h3>
+                                <p>Top five properties by total reservations</p>
+                            </div>
+                        </div>
+                        <ol class="hotel-ranking-list" id="hotel-reservation-chart" aria-label="Hotels ranked by reservations"></ol>
+                    </article>
+                    <article class="hotel-chart-card">
+                        <div class="hotel-chart-card-heading">
+                            <div>
+                                <h3><i class="fa-solid fa-bed" aria-hidden="true"></i> Room inventory</h3>
+                                <p>Room capacity across your properties</p>
+                            </div>
+                        </div>
+                        <ol class="hotel-ranking-list" id="hotel-room-chart" aria-label="Hotels ranked by room count"></ol>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="action-modal-container" id="add-hotel-modal" hidden>
+        <section class="action-modal hotel-registration-modal" role="dialog" aria-modal="true" aria-labelledby="add-hotel-title">
+            <div class="action-modal-header">
+                <div>
+                    <p class="action-modal-eyebrow">HOTEL MANAGEMENT</p>
+                    <h2 id="add-hotel-title">Add a hotel</h2>
+                    <p>Choose M-Pesa or cash. The hotel is created only after payment confirmation or cash verification and Super Admin approval.</p>
+                </div>
+                <button class="action-modal-close" type="button" aria-label="Close hotel registration">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="add-hotel-form" class="action-form">
+                <label for="new-hotel-name">Hotel name <span aria-hidden="true">*</span></label>
+                <input id="new-hotel-name" name="hotel_name" type="text" maxlength="100" autocomplete="organization" required>
+
+                <label for="new-hotel-location">Location <span aria-hidden="true">*</span></label>
+                <input id="new-hotel-location" name="location" type="text" maxlength="255" autocomplete="address-level2" required>
+
+                <label for="new-hotel-website">Website <span aria-hidden="true">*</span></label>
+                <input id="new-hotel-website" name="website" type="url" maxlength="255" placeholder="https://" required>
+
+                <label for="new-hotel-email">Business email <span aria-hidden="true">*</span></label>
+                <input id="new-hotel-email" name="business_email" type="email" maxlength="255" autocomplete="email" required>
+
+                <label for="new-hotel-phone">Business phone <span aria-hidden="true">*</span></label>
+                <input id="new-hotel-phone" name="hotel_phone_number" type="tel" maxlength="32" autocomplete="tel" required>
+
+                <div class="hotel-payment-method-field">
+                    <label for="new-hotel-payment-method">Payment method <span aria-hidden="true">*</span></label>
+                    <select id="new-hotel-payment-method" name="payment_method" required>
+                        <option value="mpesa" selected>M-Pesa (pay now)</option>
+                        <option value="cash">Cash (Super Admin verifies receipt)</option>
+                    </select>
+                    <p class="action-form-hint" id="hotel-payment-method-hint">An M-Pesa payment request will be sent immediately.</p>
+                </div>
+
+                <div class="hotel-payment-phone-field">
+                    <label for="new-hotel-mpesa-phone">M-Pesa payment phone <span aria-hidden="true">*</span></label>
+                    <input id="new-hotel-mpesa-phone" name="mpesa_phone_number" type="tel" maxlength="16" autocomplete="tel" required>
+                </div>
+
+                <div class="hotel-plan-field">
+                    <label for="new-hotel-plan">Subscription plan <span aria-hidden="true">*</span></label>
+                    <select id="new-hotel-plan" name="plan_code" required>
+                        <option value="monthly" selected>Monthly — KSh 5,000</option>
+                        <option value="annual">Annual — KSh 50,000</option>
+                        <option value="biennial">24 months — KSh 95,000</option>
+                    </select>
+                    <p class="action-form-hint">The hotel is created only after the selected payment is confirmed or verified and a Super Admin approves the registration.</p>
+                </div>
+
+                <label for="new-hotel-logo">Hotel logo <span class="hotel-logo-required" aria-hidden="true">*</span></label>
+                <input id="new-hotel-logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" required>
+                <p class="action-form-hint" id="hotel-logo-hint">PNG, JPEG or WebP; maximum file size 1.5 MB.</p>
+
+                <p class="action-form-message" role="status" aria-live="polite" hidden></p>
+                <div class="action-form-buttons">
+                    <button class="action-cancel" type="button">Cancel</button>
+                    <button class="action-submit" type="submit">Pay and submit registration</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="hotel-detail-backdrop" id="hotel-detail-modal" hidden>
+        <section class="hotel-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="hotel-detail-title">
+            <div class="hotel-detail-header">
+                <div><p class="hotel-section-eyebrow">PROPERTY PROFILE</p><h2 id="hotel-detail-title">Hotel details</h2></div>
+                <button class="hotel-detail-close" type="button" aria-label="Close hotel details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="hotel-detail-content"></div>
+        </section>
+    </div>
+
+    <div class="action-modal-container" id="edit-registration-modal" hidden>
+        <section class="action-modal hotel-registration-modal" role="dialog" aria-modal="true" aria-labelledby="edit-registration-title">
+            <div class="action-modal-header">
+                <div>
+                    <p class="action-modal-eyebrow">HOTEL REGISTRATION</p>
+                    <h2 id="edit-registration-title">Edit registration details</h2>
+                    <p>Update the property details submitted for review. Payment and registration status will not change.</p>
+                </div>
+                <button class="action-modal-close" type="button" aria-label="Close registration editor">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="edit-registration-form" class="action-form">
+                <label for="registration-hotel-name">Hotel name <span aria-hidden="true">*</span></label>
+                <input id="registration-hotel-name" name="hotel_name" type="text" maxlength="100" required>
+
+                <label for="registration-hotel-location">Location <span aria-hidden="true">*</span></label>
+                <input id="registration-hotel-location" name="location" type="text" maxlength="255" required>
+
+                <label for="registration-hotel-website">Website <span aria-hidden="true">*</span></label>
+                <input id="registration-hotel-website" name="website" type="url" maxlength="255" placeholder="https://" required>
+
+                <label for="registration-hotel-email">Business email <span aria-hidden="true">*</span></label>
+                <input id="registration-hotel-email" name="business_email" type="email" maxlength="255" required>
+
+                <label for="registration-hotel-phone">Business phone <span aria-hidden="true">*</span></label>
+                <input id="registration-hotel-phone" name="hotel_phone_number" type="tel" maxlength="32" required>
+
+                <label for="registration-hotel-logo">Replace hotel logo</label>
+                <input id="registration-hotel-logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp">
+                <p class="action-form-hint">Optional. PNG, JPEG or WebP; maximum file size 1.5 MB.</p>
+
+                <p class="action-form-message" role="status" aria-live="polite" hidden></p>
+                <div class="action-form-buttons">
+                    <button class="action-cancel" type="button">Cancel</button>
+                    <button class="action-submit" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="hotel-receipt-backdrop" id="subscription-receipt-modal" hidden>
+        <section class="hotel-receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="subscription-receipt-title">
+            <header class="hotel-receipt-header">
+                <div>
+                    <p class="hotel-section-eyebrow">PAYMENT CONFIRMED</p>
+                    <h2 id="subscription-receipt-title">Subscription payment receipt</h2>
+                </div>
+                <button class="hotel-receipt-close" type="button" aria-label="Close receipt">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </header>
+            <dl class="hotel-receipt-details">
+                <div><dt>Receipt number</dt><dd id="subscription-receipt-number"></dd></div>
+                <div><dt>Hotel</dt><dd id="subscription-receipt-hotel"></dd></div>
+                <div><dt>Subscription plan</dt><dd id="subscription-receipt-plan"></dd></div>
+                <div><dt>Amount paid</dt><dd id="subscription-receipt-amount"></dd></div>
+                <div><dt>Payment method</dt><dd id="subscription-receipt-method"></dd></div>
+                <div><dt>External receipt/reference</dt><dd id="subscription-receipt-reference"></dd></div>
+                <div><dt>Issued</dt><dd id="subscription-receipt-issued"></dd></div>
+            </dl>
+            <p class="hotel-receipt-note">Subscription payment confirmed and recorded by REFLITE.</p>
+            <div class="hotel-receipt-actions">
+                <button class="hotel-receipt-print" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save PDF</button>
+                <button class="hotel-receipt-close-secondary" type="button">Close</button>
+            </div>
+        </section>
+    </div>
+    <script src="hotel-management.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+-- Payment metadata only; do not store card numbers or security codes here.
+CREATE TABLE IF NOT EXISTS payments (
+    payment_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    reservation_id BIGINT UNSIGNED NULL,
+    hotel_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NULL,
+    payment_type VARCHAR(24) NOT NULL DEFAULT 'reservation',
+    subscription_payment_id BIGINT UNSIGNED NULL,
+    amount DECIMAL(12, 2) NOT NULL,
+    refunded_amount DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
+    currency CHAR(3) NOT NULL DEFAULT 'KES',
+    payment_method VARCHAR(50) NOT NULL DEFAULT 'other',
+    payment_status VARCHAR(24) NOT NULL DEFAULT 'pending',
+    transaction_reference VARCHAR(191) NULL,
+    paid_at DATETIME NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (payment_id),
+    UNIQUE KEY uq_payments_transaction_reference (transaction_reference),
+    KEY idx_payments_hotel_created (hotel_id, created_at),
+    KEY idx_payments_status_created (payment_status, created_at),
+    KEY idx_payments_reservation (reservation_id),
+    KEY idx_payments_user (user_id),
+    UNIQUE KEY uq_payments_subscription_payment_id (subscription_payment_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

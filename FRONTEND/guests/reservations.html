@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Reservations | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="guest.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header>
+		<div class="title">
+			<h1 id="guest-hotel-name">REFLITE HOTEL</h1>
+			<span class="time">Guest Portal</span>
+		</div>
+		<div class="action">
+			<button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<a class="back-link header-dashboard-link" href="dashboard.html">Dashboard</a>
+			<button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+		</div>
+	</header>
+
+	<aside>
+		<div class="guest-hotel-brand">
+			<img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);">
+		</div>
+		<nav>
+			<ul>
+				<li><a href="dashboard.html">Dashboard</a></li>
+				<li><a href="rooms.html">Rooms</a></li>
+				<li class="active"><a href="reservations.html">My Reservations</a></li>
+				<li><a href="payments.html">Payments</a></li>
+				<li><a href="services.html">Services</a></li>
+				<li><a href="profile.html">Profile</a></li>
+				<li><a href="settings.html">Settings</a></li>
+			</ul>
+		</nav>
+	</aside>
+
+	<div class="modal-container" id="modal-container" aria-hidden="true">
+		<div class="room-details-modal" id="room-details-modal" aria-hidden="true">
+			<div class="modal-header">
+				<button type="button" class="close" id="close-room-details" aria-label="Close room details">❌</button>
+				<h2 id="room-details-title">Room Details</h2>
+			</div>
+			<div class="room-details-content">
+				<img id="room-details-image" src="../IMAGES/banner-1.jpeg" alt="Hotel room">
+				<div class="room-details-copy">
+					<div class="room-details-heading">
+						<div>
+							<span class="label">Room</span>
+							<h3 id="room-details-number">—</h3>
+						</div>
+						<span id="room-details-status" class="status-badge confirmed">Confirmed</span>
+					</div>
+					<div class="room-details-grid">
+						<p><span>Room type</span><strong id="room-details-type">Suite</strong></p>
+						<p><span>Check-in</span><strong id="room-details-checkin">—</strong></p>
+						<p><span>Check-out</span><strong id="room-details-checkout">—</strong></p>
+						<p><span>Capacity</span><strong id="room-details-capacity">Up to 4 guests</strong></p>
+					</div>
+					<div class="room-amenities" id="room-details-amenities">
+						<span>Wi-Fi</span><span>Breakfast</span><span>Lounge access</span>
+					</div>
+					<p id="room-details-description">A spacious suite with premium comfort and hotel services.</p>
+					<button type="button" id="room-details-book" class="primary-action">Book This Room</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<main class="reservations-page">
+		<div class="reservations-header">
+			<div>
+				<h1>My Reservations</h1>
+				<p>Create a booking or manage your upcoming hotel stays.</p>
+			</div>
+			<a class="back-link" href="rooms.html">Browse Rooms</a>
+		</div>
+
+		<section class="reservation-workspace">
+			<form id="reservation-form" class="reservation-page-form">
+				<div class="reservation-section-heading">
+					<h2>Guest and stay details</h2>
+					<span>Required fields are marked by the form validation.</span>
+				</div>
+				<div class="reservation-page-grid">
+					<div class="reservation-field">
+						<label for="room-type">Room type</label>
+						<select id="room-type" name="room_type" required><option value="" selected disabled>Select room type</option></select>
+					</div>
+					<div class="reservation-field">
+						<label for="room-number">Room number</label>
+						<select id="room-number" name="room_id" required><option value="" selected disabled>Select a room</option></select>
+					</div>
+					<div class="reservation-field">
+						<label for="checkin-date">Check-in date</label>
+						<input type="date" id="checkin-date" name="checkin_date" required>
+					</div>
+					<div class="reservation-field">
+						<label for="checkout-date">Check-out date</label>
+						<input type="date" id="checkout-date" name="checkout_date" required>
+					</div>
+				</div>
+
+				<div class="reservation-section-heading">
+					<h2>Stay estimate</h2>
+					<span>Payment can be submitted after your reservation is confirmed.</span>
+				</div>
+				<div class="reservation-page-grid">
+					<div class="reservation-field">
+						<label for="total-amount">Estimated total</label>
+						<input type="text" id="total-amount" value="—" readonly>
+					</div>
+				</div>
+				<div class="reservation-form-actions">
+					<button type="reset" class="secondary-action">Clear Form</button>
+					<button type="submit" class="primary-action">Confirm Reservation</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="reservation-workspace reservation-history">
+			<div class="reservation-title">
+				<div>
+					<h2>Reservation History</h2>
+					<p>Review your current and previous bookings.</p>
+				</div>
+			</div>
+			<div class="upcoming-reservations">
+				<table id="upcoming-table" class="financial-reservations">
+					<thead><tr><th>Room</th><th>Check-in</th><th>Check-out</th><th>Room Price</th><th>Amount Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+			<div class="pagination" id="reservation-pagination" aria-label="Reservation pages"></div>
+		</section>
+	</main>
+
+	<script src="script.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

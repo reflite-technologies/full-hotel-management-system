@@ -1,0 +1,171 @@
+.table-tools-toolbar,
+.table-tools-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+    color: var(--muted, var(--text-secondary, var(--text, #64748b)));
+    font: inherit;
+}
+
+.table-tools-page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-tools-page-size select,
+.table-tools-view-toggle,
+.table-tools-pagination button {
+    min-height: 36px;
+    border: 1px solid var(--line, var(--border-color, var(--border, #dbe2ea)));
+    border-radius: 8px;
+    background: var(--surface, var(--card-bg, var(--input-bg, #fff)));
+    color: var(--ink, var(--text-primary, var(--text, #1f2937)));
+    font: inherit;
+    color-scheme: inherit;
+}
+
+.table-tools-page-size select {
+    padding: 0 28px 0 9px;
+}
+
+.table-tools-view-toggle,
+.table-tools-pagination button {
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+.table-tools-view-toggle {
+    margin-left: auto;
+}
+
+.table-tools-view-toggle[aria-pressed="true"] {
+    border-color: var(--primary, #2563eb);
+    color: var(--primary, #2563eb);
+    font-weight: 600;
+}
+
+.table-tools-pagination {
+    margin: 12px 0 0;
+}
+
+.table-tools-pagination-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.table-tools-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.table-tools-pagination button:not(:disabled):hover,
+.table-tools-view-toggle:hover {
+    border-color: var(--primary, #2563eb);
+}
+
+.table-tools-page-size select:focus-visible,
+.table-tools-view-toggle:focus-visible,
+.table-tools-pagination button:focus-visible {
+    outline: 3px solid var(--focus-ring, rgb(59 130 246 / 35%));
+    outline-offset: 2px;
+}
+
+tr[data-table-page-hidden] {
+    display: none !important;
+}
+
+table.table-tools-grid {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table.table-tools-grid thead {
+    display: none;
+}
+
+table.table-tools-grid tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+}
+
+table.table-tools-grid tbody > tr:not([data-table-page-hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line, var(--border-color, var(--border, #dbe2ea)));
+    border-radius: 12px;
+    background: var(--surface, var(--card-bg, #fff));
+    color: var(--ink, var(--text-primary, var(--text, #1f2937)));
+    box-shadow: 0 4px 14px rgb(15 23 42 / 8%);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+table.table-tools-grid tbody > tr:not([data-table-page-hidden]):hover {
+    border-color: var(--primary, #2563eb);
+    box-shadow: 0 10px 24px rgb(15 23 42 / 12%);
+    transform: translateY(-2px);
+}
+
+table.table-tools-grid tbody > tr > td {
+    display: grid !important;
+    grid-template-columns: minmax(88px, 38%) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line, var(--border-color, var(--border, #e5e7eb)));
+    background: transparent;
+    color: inherit;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+table.table-tools-grid tbody > tr > td:last-child {
+    border-bottom: 0;
+}
+
+table.table-tools-grid tbody > tr > td::before {
+    content: attr(data-table-label);
+    color: var(--muted, var(--text-secondary, var(--text, #64748b)));
+    font-size: .82em;
+    font-weight: 600;
+}
+
+table.table-tools-grid tbody > tr > td[colspan] {
+    display: block !important;
+}
+
+table.table-tools-grid tbody > tr > td[colspan]::before {
+    content: none;
+}
+
+:root[data-theme="dark"] .table-tools-view-toggle[aria-pressed="true"],
+body[data-theme="dark"] .table-tools-view-toggle[aria-pressed="true"] {
+    background: var(--surface-secondary, var(--primary-soft, #243444));
+}
+
+:root[data-theme="dark"] table.table-tools-grid tbody > tr:not([data-table-page-hidden]),
+body[data-theme="dark"] table.table-tools-grid tbody > tr:not([data-table-page-hidden]) {
+    box-shadow: 0 8px 22px rgb(0 0 0 / 22%);
+}
+
+:root[data-theme="dark"] table.table-tools-grid tbody > tr:not([data-table-page-hidden]):hover,
+body[data-theme="dark"] table.table-tools-grid tbody > tr:not([data-table-page-hidden]):hover {
+    box-shadow: 0 12px 28px rgb(0 0 0 / 32%);
+}
+
+@media (max-width: 600px) {
+    .table-tools-toolbar,
+    .table-tools-pagination {
+        flex-wrap: wrap;
+    }
+
+    .table-tools-pagination {
+        justify-content: center;
+    }
+}

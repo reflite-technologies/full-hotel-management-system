@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Reservation Management | REFLITE Super Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reservation-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="reservation-management-body">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <a class="notification reservation-dashboard-link" href="dashboard.html" aria-label="Go to dashboard">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </a>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="email">Administrator account</p>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="buttons">
+                <button class="update-password" type="button">Change Password</button>
+                <button class="log-out" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Log-out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo"><img src="../IMAGES/logo.png" alt="REFLITE" style="filter: drop-shadow(1px 1px 1px #fff);"></div>
+        <nav aria-label="Super admin navigation">
+            <ul>
+                <li><a href="dashboard.html"><i class="fa-solid fa-home" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="hotel-management.html"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Management</a></li>
+                <li><a href="user-management.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Users Management</a></li>
+                <li><a href="reservation-management.html" class="active" aria-current="page"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation Management</a></li>
+                <li><a href="payment-finances.html"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Payment &amp; Finances</a></li>
+                <li><a href="reports-analytics.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; Analytics</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><a href="dashboard.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <h1>Reflite Technologies</h1>
+        <h2>Technology . Creativity . Innovation</h2>
+    </aside>
+
+    <main>
+        <div class="container reservation-management-page">
+            <section class="banner reservation-banner" aria-labelledby="reservation-page-title">
+                <div class="welcome">
+                    <p class="reservation-breadcrumb"><a href="dashboard.html">Dashboard</a> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Reservations</p>
+                    <h1 id="reservation-page-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation <span>Management</span></h1>
+                    <p>Review guest stays, reservation status, and booking value across all properties.</p>
+                </div>
+                <div class="banner-image" aria-hidden="true">
+                    <img src="../IMAGES/banner-1.jpeg" alt="">
+                    <img src="../IMAGES/banner-2.jpeg" alt="">
+                    <img src="../IMAGES/banner-3.jpeg" alt="">
+                    <img src="../IMAGES/banner-4.jpeg" alt="">
+                </div>
+            </section>
+
+            <section class="reservation-stat-grid" aria-label="Reservation overview">
+                <article class="reservation-stat-card">
+                    <span class="reservation-stat-icon total"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
+                    <div><p>Total reservations</p><strong id="kpi-total-reservations">—</strong><span>Matching current filters</span></div>
+                </article>
+                <article class="reservation-stat-card">
+                    <span class="reservation-stat-icon pending"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                    <div><p>Pending</p><strong id="kpi-pending-reservations">—</strong><span>Awaiting confirmation</span></div>
+                </article>
+                <article class="reservation-stat-card">
+                    <span class="reservation-stat-icon confirmed"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                    <div><p>Confirmed</p><strong id="kpi-confirmed-reservations">—</strong><span>Upcoming and active stays</span></div>
+                </article>
+                <article class="reservation-stat-card">
+                    <span class="reservation-stat-icon revenue"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+                    <div><p>Booking value</p><strong id="kpi-booking-value">—</strong><span>Non-cancelled reservations</span></div>
+                </article>
+            </section>
+
+            <section class="reservation-directory" aria-labelledby="reservation-directory-title">
+                <div class="reservation-directory-heading">
+                    <div>
+                        <p class="reservation-section-eyebrow">BOOKING DIRECTORY</p>
+                        <h2 id="reservation-directory-title">All reservations</h2>
+                        <p class="reservation-directory-description">Review booking details and stay dates for every property.</p>
+                    </div>
+                    <button class="reservation-export-button" id="reservation-export" type="button" disabled>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i> Export
+                    </button>
+                </div>
+
+                <div class="reservation-toolbar">
+                    <label class="reservation-search" for="reservation-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input id="reservation-search" type="search" placeholder="Search guest, hotel or reservation ID" autocomplete="off">
+                    </label>
+                    <label class="reservation-filter-label" for="reservation-status">Status</label>
+                    <select id="reservation-status">
+                        <option value="">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="checked_in">Checked in</option>
+                        <option value="checked_out">Checked out</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <label class="sr-only" for="reservation-property">Filter reservations by property</label>
+                    <select id="reservation-property">
+                        <option value="">All hotels</option>
+                    </select>
+                    <label class="reservation-date-filter" for="reservation-date-from">
+                        <span class="sr-only">Check-in date from</span>
+                        <input id="reservation-date-from" type="date" aria-label="Check-in date from">
+                    </label>
+                    <label class="reservation-date-filter" for="reservation-date-to">
+                        <span class="sr-only">Check-in date to</span>
+                        <input id="reservation-date-to" type="date" aria-label="Check-in date to">
+                    </label>
+                    <button class="reservation-refresh-button" id="reservation-refresh" type="button">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Refresh</span>
+                    </button>
+                </div>
+
+                <div class="reservation-table-meta">
+                    <p id="reservation-table-summary" role="status" aria-live="polite">Loading reservations…</p>
+                    <label for="reservation-page-size">Rows
+                        <select id="reservation-page-size">
+                            <option>10</option>
+                            <option>25</option>
+                            <option>50</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="reservation-page-message" id="reservation-page-message" role="alert" hidden></p>
+                <div class="reservation-table-scroll">
+                    <table class="reservation-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Reservation</th>
+                                <th scope="col">Guest</th>
+                                <th scope="col">Property</th>
+                                <th scope="col">Room</th>
+                                <th scope="col">Check-in</th>
+                                <th scope="col">Check-out</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservation-table-body">
+                            <tr>
+                                <td class="reservation-table-state" colspan="9">
+                                    <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
+                                    <span>Reservation records will appear here once connected.</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="reservation-pagination" aria-label="Reservation list pages">
+                    <span id="reservation-page-info">Page — of —</span>
+                    <div>
+                        <button id="reservation-previous" type="button" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</button>
+                        <button id="reservation-next" type="button" disabled>Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </nav>
+            </section>
+
+            <section class="reservation-insights" aria-label="Reservation analytics">
+                <article class="reservation-insight-card">
+                    <div class="reservation-insight-heading">
+                        <div>
+                            <p class="reservation-section-eyebrow">BOOKING ACTIVITY</p>
+                            <h2>Reservation trends</h2>
+                        </div>
+                        <span class="reservation-insight-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="reservation-chart-placeholder reservation-trend-chart" id="reservation-trend-chart" role="img" aria-label="Reservation trends chart">
+                        <span>Loading reservation trends…</span>
+                    </div>
+                </article>
+                <article class="reservation-insight-card">
+                    <div class="reservation-insight-heading">
+                        <div>
+                            <p class="reservation-section-eyebrow">RESERVATION STATUS</p>
+                            <h2>Status overview</h2>
+                        </div>
+                        <span class="reservation-insight-icon status"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="reservation-chart-placeholder compact reservation-status-chart" id="reservation-status-chart" role="img" aria-label="Reservation status distribution">
+                        <span>Loading reservation status…</span>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <script src="reservation-management.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

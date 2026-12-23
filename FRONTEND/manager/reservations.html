@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manager Reservations | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="manager.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="manager-panel" data-page="reservations">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div><p class="eyebrow" id="hotel-name-top">Your hotel</p><h1>Reservation Management</h1></div>
+		<div class="topbar-actions"><span class="live-clock" id="live-clock">00:00:00</span><a class="header-link" href="dashboard.html">Dashboard</a><button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button type="button" class="sign-out" id="sign-out">Sign out</button></div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Manager navigation">
+			<a href="dashboard.html">Dashboard</a><a href="operations.html">Operations</a><a class="active" href="reservations.html">Reservations</a><a href="staff.html">Staff</a><a href="reports.html">Reports</a><a href="settings.html">Settings</a>
+		</nav>
+		<div class="manager-card"><span class="avatar" id="manager-avatar">M</span><div><strong id="manager-name">Hotel Manager</strong><small id="manager-role">Manager</small></div></div>
+	</aside>
+
+	<main class="dashboard-content manager-reservations-page">
+		<p class="manager-error" id="manager-error" role="alert" hidden></p>
+		<section class="dashboard-heading">
+			<div><p class="eyebrow">Guest flow</p><h2>Reservations</h2><p>Create bookings and monitor upcoming guest arrivals.</p></div>
+			<div class="reservation-summary"><span><strong id="reservation-total">04</strong> total</span><span><strong id="reservation-pending">01</strong> pending</span></div>
+		</section>
+
+		<section class="panel reservation-form-panel">
+			<div class="panel-heading"><div><p class="eyebrow">New booking</p><h3>Add reservation</h3></div><span class="panel-badge">Required fields marked *</span></div>
+			<form id="manager-reservation-form">
+				<div class="manager-form-grid">
+					<label>Guest full name *<input type="text" name="guest_name" id="manager-guest-name" required></label>
+					<label>Email address *<input type="email" name="guest_email" id="manager-guest-email" required></label>
+					<label>Phone number *<input type="tel" name="guest_phone" id="manager-guest-phone" placeholder="+254 712 345 678" required></label>
+					<label>Room type *<select name="room_type" id="manager-room-type" required><option value="" selected disabled>Select room type</option></select></label>
+					<label>Room number *<select name="room_id" id="manager-room-number" required><option value="" selected disabled>Select room</option></select></label>
+					<label>Number of guests *<input type="number" name="guest_count" id="manager-guest-count" min="1" max="20" value="1" required></label>
+					<label>Check-in date *<input type="date" name="check_in" id="manager-check-in" required></label>
+					<label>Check-out date *<input type="date" name="check_out" id="manager-check-out" required></label>
+					<label>Payment status *<select name="payment_status" id="manager-payment-status" required><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select></label>
+					<label class="manager-field-wide">Special requests<textarea name="special_requests" id="manager-special-requests" rows="3" placeholder="Airport transfer, accessibility, dietary, or other requests"></textarea></label>
+				</div>
+				<div class="manager-form-actions"><button type="reset" class="secondary-button">Clear form</button><button type="submit" class="primary-button">Create reservation</button></div>
+				<p class="form-feedback" id="reservation-form-feedback" role="status"></p>
+			</form>
+		</section>
+
+		<section class="panel reservations-panel manager-table-panel">
+			<div class="panel-heading"><div><p class="eyebrow">Upcoming stays</p><h3>Reservation list</h3></div><div class="table-controls"><label for="reservation-status">Status</label><select id="reservation-status"><option value="all">All statuses</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="checked in">Checked in</option><option value="checked out">Checked out</option><option value="cancelled">Cancelled</option></select><label class="search-label" for="reservation-search">Search<input type="search" id="reservation-search" placeholder="Guest or room"></label></div></div>
+			<div class="table-wrapper"><table id="reservations-table"><thead><tr><th>Guest</th><th>Room</th><th>Stay</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody>
+				<tr><td class="empty-state" colspan="6">Loading reservations…</td></tr>
+			</tbody></table><p class="empty-state" id="no-reservations" hidden>No reservations match the selected filters.</p></div>
+		</section>
+	</main>
+	<script src="manager.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

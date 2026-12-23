@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa"><title>My Schedule | REFLITE</title>
+  <link rel="stylesheet" href="staff.css"><link rel="shortcut icon" href="../IMAGES/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="staff-panel" data-page="schedule">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+  <header class="staff-topbar"><div class="topbar-title"><span class="dashboard-eyebrow">REFLITE HOTEL</span><h1>My Schedule</h1></div><div class="topbar-actions"><span class="live-clock" id="live-clock">--:--:--</span><button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button class="sign-out" id="sign-out" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Sign out</span></button></div></header>
+  <aside class="staff-sidebar"><a class="staff-brand" href="dashboard.html"><img src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span>Reflite Hotel</span></a><nav aria-label="Staff navigation">
+    <a href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Dashboard</a><a href="tasks.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Tasks</a><a class="active" aria-current="page" href="schedule.html"><i class="fa-regular fa-calendar" aria-hidden="true"></i>Schedule</a><a href="attendance.html"><i class="fa-regular fa-clock" aria-hidden="true"></i>Attendance</a><a href="profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i>Profile</a><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a>
+  </nav><div class="staff-identity"><span class="avatar" id="staff-avatar">S</span><span><strong id="staff-name">Staff member</strong><small id="staff-role">Hotel staff</small></span></div></aside>
+  <main class="staff-main"><div class="staff-container">
+    <section class="staff-welcome"><div><p class="dashboard-eyebrow">SHIFT PLANNING</p><h2>Schedule requests</h2><p>Review your recorded shifts or send a request to your administrator.</p></div><button type="button" class="secondary-button" id="refresh-dashboard"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button></section>
+    <p class="staff-error" id="staff-error" role="alert" hidden></p>
+    <section class="staff-card-panel table-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">RECORDED SHIFTS</p><h3>Attendance-based shift history</h3></div><a class="text-link" href="attendance.html">Attendance <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Shift</th><th>Clock in</th><th>Clock out</th><th>Status</th></tr></thead><tbody id="schedule-shift-rows"></tbody></table></div><p class="empty-state" id="schedule-shift-empty" hidden>No recorded shifts yet.</p>
+    </section>
+    <section class="staff-grid">
+      <article class="staff-card-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">AVAILABILITY</p><h3>Submit a schedule request</h3></div></div>
+        <form id="schedule-request-form" class="staff-form">
+          <label id="schedule-requested-date-field">Requested date<input type="date" name="requested_date" required></label>
+          <label id="schedule-leave-start-field" hidden>Leave starts<input type="date" name="leave_start_date" disabled></label>
+          <label id="schedule-leave-end-field" hidden>Leave ends<input type="date" name="leave_end_date" disabled></label>
+          <label>Request type<select name="request_type" required><option value="shift_swap">Swap shift</option><option value="leave">Leave</option><option value="overtime">Overtime</option><option value="availability_change">Availability change</option></select></label>
+          <label>Preferred shift<select name="preferred_shift"><option value="">No preference</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+          <label class="full-width">Reason<textarea name="reason" rows="3" maxlength="1000" placeholder="Explain your schedule request"></textarea></label>
+          <div class="form-actions full-width"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Submit request</button></div><p class="form-feedback full-width" id="schedule-feedback" role="status"></p>
+        </form>
+      </article>
+      <article class="staff-card-panel table-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">REQUEST HISTORY</p><h3>My requests</h3></div></div><div class="table-wrapper"><table><thead><tr><th>Period / date</th><th>Request</th><th>Shift</th><th>Status</th></tr></thead><tbody id="schedule-request-rows"></tbody></table></div><p class="empty-state" id="schedule-request-empty" hidden>No schedule requests submitted.</p></article>
+    </section>
+  </div></main><script src="staff.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

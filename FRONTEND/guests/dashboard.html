@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Dashboard</title>
+    <meta name="theme-color" content="#f5f7fa">
+    <link rel="stylesheet" href="guest.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <div class="container">
+        <div class="modal-container" id="modal-container" aria-hidden="true">
+            <div class="notification-modal" id="notification-modal" aria-hidden="true">
+                <div class="modal-header">
+                    <div class="close" id="close-notifications" aria-label="Close notifications">❌</div>
+                    <h2>Notifications</h2>
+                </div>
+                <div class="notification-content">
+                    <div class="content read"><p>You’re all caught up. Reservation and payment updates will appear here.</p></div>
+                </div>
+            </div>
+
+            <div class="add-reservation-modal" id="add-reservation-modal" aria-hidden="true">
+                <div class="modal-header">
+                    <div class="close" id="close-reservation-form" aria-label="Close reservation form">❌</div>
+                    <h2>Add Reservation</h2>
+                </div>
+                <form id="reservation-form" class="reservation-details">
+                    <div class="guest-details">
+                        <h3>Personal Details</h3>
+                        <div class="details">
+                            <div class="pay">
+                                <input type="text" id="booking-guest-name" readonly>
+                                <label>Full Name</label>
+                            </div>
+                            <div class="pay">
+                                <input type="email" id="booking-guest-email" readonly>
+                                <label>Email</label>
+                            </div>
+                            <div class="pay">
+                                <input type="tel" id="booking-guest-phone" readonly>
+                                <label>Phone Number</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reservation-category">
+                        <h3>Reservation Details</h3>
+                        <div class="details">
+                            <div class="form-group">
+                                <select id="room-type" required>
+                                    <option value="" disabled selected></option>
+                                </select>
+                                <label>Room Type</label>
+                            </div>
+                            <div class="form-group">
+                                <select id="room-number" required>
+                                    <option value="" disabled selected>Select a room</option>
+                                </select>
+                                <label>Available room</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="date" id="checkin-date" required>
+                                <label>Check-in date</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="date" id="checkout-date" required>
+                                <label>Check-out date</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment">
+                        <h3>Stay estimate</h3>
+                        <div class="details">
+                            <div class="pay">
+                                <label>Total Amount</label>
+                                <input type="text" id="total-amount" value="—" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="dashboard-data-error" id="booking-error" role="alert" hidden></p>
+                    <div class="modal-footer">
+                        <button type="button" id="cancel-reservation" class="secondary-action">Cancel</button>
+                        <button type="submit" id="confirm-reservation" class="primary-action">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="add-reservation-modal service-modal" id="service-modal" aria-hidden="true">
+                <div class="modal-header">
+                    <div class="close" id="close-service-form" aria-label="Close service request">❌</div>
+                    <h2>Request a Service</h2>
+                </div>
+                <form id="service-form" class="reservation-details">
+                    <div class="form-group">
+                        <select id="service-type" required>
+                            <option value="" disabled selected></option>
+                            <option value="Housekeeping">Housekeeping</option>
+                            <option value="Room Service">Room Service</option>
+                            <option value="Extra Towels">Extra Towels</option>
+                            <option value="Laundry Service">Laundry Service</option>
+                            <option value="Airport Transfer">Airport Transfer</option>
+                            <option value="Wake-up Call">Wake-up Call</option>
+                        </select>
+                        <label>Service</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="service-room" placeholder="Room number during your current stay" required>
+                        <label>Room</label>
+                    </div>
+                    <div class="input-box">
+                        <textarea id="service-notes" rows="4" placeholder=" "></textarea>
+                        <label>Additional details</label>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" id="cancel-service" class="secondary-action">Cancel</button>
+                        <button type="submit" class="primary-action">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="room-details-modal" id="room-details-modal" aria-hidden="true">
+                <div class="modal-header">
+                    <button type="button" class="close" id="close-room-details" aria-label="Close room details">❌</button>
+                    <h2 id="room-details-title">Room Details</h2>
+                </div>
+                <div class="room-details-content">
+                    <img id="room-details-image" src="../IMAGES/banner-1.jpeg" alt="Hotel room">
+                    <div class="room-details-copy">
+                        <div class="room-details-heading">
+                            <div>
+                                <span class="label">Room</span>
+                                <h3 id="room-details-number">—</h3>
+                            </div>
+                            <span id="room-details-status" class="status-badge pending">—</span>
+                        </div>
+                        <div class="room-details-grid">
+                            <p><span>Room type</span><strong id="room-details-type">—</strong></p>
+                            <p><span>Check-in</span><strong id="room-details-checkin">—</strong></p>
+                            <p><span>Check-out</span><strong id="room-details-checkout">—</strong></p>
+                            <p><span>Capacity</span><strong id="room-details-capacity">—</strong></p>
+                        </div>
+                        <div class="room-amenities" id="room-details-amenities">
+                        </div>
+                        <p id="room-details-description">Room details will appear here.</p>
+                        <button type="button" id="room-details-book" class="primary-action">Book This Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <div class="title">
+                <h1 id="guest-hotel-name">REFLITE HOTEL</h1>
+                <span class="time"><span class="hr">00</span> : <span class="min">00</span> : <span class="sec">00</span></span>
+            </div>
+
+            <div class="action">
+                <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+                <button type="button" class="notification" id="notification-button" aria-label="Open notifications"><i class="fa fa-bell"></i> <span class="not-count" hidden>0</span></button>
+                <button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+            </div>
+        </header>
+
+        <aside>
+            <div class="guest-hotel-brand">
+                <img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo"  style="filter: drop-shadow(1px 1px 1px #fff);">
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="rooms.html">Rooms</a></li>
+                    <li><a href="reservations.html">My Reservations</a></li>
+                    <li><a href="payments.html">Payments</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-container">
+            <section class="guest-banner" aria-labelledby="guest-dashboard-title">
+                <div class="welcome">
+                    <p class="dashboard-eyebrow">GUEST PORTAL</p>
+                    <h1 id="guest-dashboard-title">Welcome back, <span>Guest</span></h1>
+                    <p>Manage your reservations, payments, and hotel services.</p>
+                </div>
+                <div class="guest-banner-image" aria-hidden="true"></div>
+            </section>
+
+            <div class="static-cards">
+                <div class="card">
+                    <h2>Total Reservations</h2>
+                    <h1 id="total-reservations">—</h1>
+                </div>
+                <div class="card">
+                    <h2>Current Stay</h2>
+                    <h1 id="current-stay">—</h1>
+                </div>
+                <div class="card">
+                    <h2>Balance Due</h2>
+                    <h1 id="balance-summary">—</h1>
+                </div>
+                <div class="card">
+                    <h2>Upcoming Reservations</h2>
+                    <h1 id="upcoming-summary">—</h1>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="info-panel">
+                    <div class="panel-header">
+                        <h3>Current Stay</h3>
+                        <a href="services.html" id="request-service-btn" class="mini-button">Request Service</a>
+                    </div>
+                    <div class="stay-card" id="current-stay-details">
+                        <div>
+                            <span class="label">Room</span>
+                            <strong id="stay-room">No current stay</strong>
+                        </div>
+                        <div>
+                            <span class="label">Check-in</span>
+                            <strong id="stay-checkin">—</strong>
+                        </div>
+                        <div>
+                            <span class="label">Check-out</span>
+                            <strong id="stay-checkout">—</strong>
+                        </div>
+                        <div>
+                            <span class="label">Status</span>
+                            <strong id="stay-status">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel-header secondary">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <ul class="activity-list" id="recent-activity">
+                        <li><span>Loading your reservations…</span></li>
+                    </ul>
+                </section>
+
+                <section class="info-panel">
+                    <div class="panel-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="primary-action add-reservation">+ Add Reservation</button>
+                        <button type="button" id="view-invoice-btn" class="secondary-action">Print Invoice</button>
+                        <button type="button" id="contact-front-desk-btn" class="secondary-action">Contact Front Desk</button>
+                    </div>
+
+                    <div class="panel-header secondary">
+                        <h3>Profile</h3>
+                    </div>
+                    <div class="profile-card">
+                        <div class="avatar">G</div>
+                        <div>
+                            <strong id="profile-name">Guest</strong>
+                            <small>Guest account</small>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <p><span>Email</span><strong id="profile-email">—</strong></p>
+                        <p><span>Phone</span><strong id="profile-phone">—</strong></p>
+                        <p><span>Next stay</span><strong id="profile-next-stay">—</strong></p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="reservation-summary">
+                <div class="reservation-title">
+                    <h2>Upcoming Reservations</h2>
+                    <button type="button" class="add-reservation">+ Add Reservation</button>
+                </div>
+
+                <div class="upcoming-reservations">
+                    <table id="upcoming-table">
+                        <thead>
+                            <tr>
+                                <th>Room No</th>
+                                <th>Check-In</th>
+                                <th>Check-Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="reservation-pagination" aria-label="Reservation pages"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

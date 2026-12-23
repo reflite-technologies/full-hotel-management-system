@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa"><title>My Settings | REFLITE</title>
+  <link rel="stylesheet" href="staff.css"><link rel="shortcut icon" href="../IMAGES/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="staff-panel" data-page="settings">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+  <header class="staff-topbar"><div class="topbar-title"><span class="dashboard-eyebrow">REFLITE HOTEL</span><h1>My Settings</h1></div><div class="topbar-actions"><span class="live-clock" id="live-clock">--:--:--</span><button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button class="sign-out" id="sign-out" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Sign out</span></button></div></header>
+  <aside class="staff-sidebar"><a class="staff-brand" href="dashboard.html"><img src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span>Reflite Hotel</span></a><nav aria-label="Staff navigation">
+    <a href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Dashboard</a><a href="tasks.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Tasks</a><a href="schedule.html"><i class="fa-regular fa-calendar" aria-hidden="true"></i>Schedule</a><a href="attendance.html"><i class="fa-regular fa-clock" aria-hidden="true"></i>Attendance</a><a href="profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i>Profile</a><a class="active" aria-current="page" href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a>
+  </nav><div class="staff-identity"><span class="avatar" id="staff-avatar">S</span><span><strong id="staff-name">Staff member</strong><small id="staff-role">Hotel staff</small></span></div></aside>
+  <main class="staff-main"><div class="staff-container">
+    <section class="staff-welcome"><div><p class="dashboard-eyebrow">ACCOUNT</p><h2>Preferences</h2><p>Choose how staff portal information and reminders are displayed.</p></div><button type="button" class="secondary-button" id="refresh-dashboard"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button></section>
+    <p class="staff-error" id="staff-error" role="alert" hidden></p>
+    <section class="staff-grid">
+      <article class="staff-card-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">DISPLAY</p><h3>Language & regional format</h3></div></div>
+        <form id="settings-form" class="staff-form">
+          <label>Preferred language<select name="language" required><option>English</option><option>Swahili</option><option>French</option></select></label>
+          <label>Time zone<select name="timezone" required><option value="Africa/Nairobi">Africa/Nairobi</option><option value="Africa/Kampala">Africa/Kampala</option><option value="UTC">UTC</option></select></label>
+          <label>Date format<select name="date_format" required><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></label>
+          <label>Theme<select name="theme" required><option value="light">Light</option><option value="dark">Dark</option><option value="auto">System</option></select></label>
+          <div class="form-actions full-width"><button type="reset" class="secondary-button">Reset</button><button type="submit" class="primary-button">Save settings</button></div><p class="form-feedback full-width" id="settings-feedback" role="status"></p>
+        </form>
+      </article>
+      <article class="staff-card-panel"><div class="panel-heading"><div><p class="dashboard-eyebrow">NOTIFICATIONS</p><h3>Reminder preferences</h3></div></div>
+        <form id="notification-settings-form" class="settings-toggle-list">
+          <label class="settings-toggle"><span><strong>Task alerts</strong><small>Reminders for assigned tasks and overdue items.</small></span><input type="checkbox" name="task_alerts"></label>
+          <label class="settings-toggle"><span><strong>Attendance reminders</strong><small>Reminders for recording daily attendance.</small></span><input type="checkbox" name="attendance_alerts"></label>
+          <label class="settings-toggle"><span><strong>Shift changes</strong><small>Updates when schedule requests are reviewed.</small></span><input type="checkbox" name="shift_alerts"></label>
+          <label class="settings-toggle"><span><strong>Guest escalations</strong><small>Flags for urgent guest service requests.</small></span><input type="checkbox" name="guest_escalations"></label>
+        </form>
+      </article>
+    </section>
+  </div></main><script src="staff.js" defer></script>
+</body>
+</html>

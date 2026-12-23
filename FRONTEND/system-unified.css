@@ -1,0 +1,176 @@
+:root {
+  --ui-sidebar-width: 238px;
+  --ui-topbar-height: 74px;
+  --ui-content-width: 1180px;
+  --ui-control-height: 42px;
+  --ui-radius: 8px;
+  --ui-radius-small: 6px;
+  --ui-border: #dfe5ec;
+  --ui-ink: #172a35;
+  --ui-muted: #687983;
+  --ui-canvas: #f5f7fa;
+  --ui-blue: #2583d8;
+  --ui-blue-soft: #eaf4ff;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body button, body input, body select, body textarea { font-family: inherit; }
+
+body button:focus-visible,
+body a:focus-visible,
+body input:focus-visible,
+body select:focus-visible,
+body textarea:focus-visible {
+  outline: 2px solid var(--ui-blue);
+  outline-offset: 2px;
+}
+
+body input, body select { height: var(--ui-control-height); }
+body textarea { min-height: 96px; resize: vertical; }
+body button { min-height: var(--ui-control-height); }
+
+body :is(.primary-button, .secondary-button, .icon-button, .sign-out, .primary-action,
+  .secondary-action, .exit-btn, .add-reservation, .table-action, .row-action,
+  .schedule-review-action, .mini-button, .start) {
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-radius-small);
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+body :is(.primary-button, .primary-action, .start) { padding-inline: 14px; }
+body :is(.secondary-button, .secondary-action, .exit-btn, .sign-out, .table-action,
+  .row-action, .schedule-review-action, .mini-button) { padding-inline: 12px; }
+
+body :is(.recent-panel, .panel, .metric-card, .metric-grid article, .room-card,
+  .stat-card, .summary-card, .service-workspace, .reservation-workspace,
+  .payment-form-panel, .reservations-panel, .settings-card) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.055);
+}
+
+body :is(.recent-panel, .panel, .payment-form-panel, .reservations-panel,
+  .service-workspace, .reservation-workspace) { padding: 20px; }
+body :is(.metric-card, .metric-grid article, .summary-card, .stat-card) { padding: 18px; }
+body :is(.service-form, .reservation-page-form, .payment-form, .manager-form-grid,
+  .settings-form, .form-stack) { gap: 14px; }
+
+body :is(.service-form input, .service-form select, .service-form textarea,
+  .reservation-field input, .reservation-field select, .reservation-field textarea,
+  .manager-form-grid input, .manager-form-grid select, .manager-form-grid textarea,
+  .settings-form input, .settings-form select, .settings-form textarea,
+  .form-stack input, .form-stack select, .form-stack textarea,
+  .report-controls input, .table-controls select, .search input, .search-label input,
+  .room-filters input, .room-filters select) {
+  width: 100%;
+  min-height: var(--ui-control-height);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-small);
+  background: var(--surface, #fff);
+  color: var(--ink, var(--ui-ink));
+  font-size: 0.82rem;
+}
+
+body :is(.table-wrapper, .table-wrap) {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--ui-radius-small);
+}
+body table { width: 100%; border-collapse: collapse; }
+body :is(th, td) {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  font-size: 0.82rem;
+  text-align: left;
+  vertical-align: middle;
+}
+body th {
+  color: var(--muted, var(--ui-muted));
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body :is(.status-pill, .status, .status-badge) {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+body :is(.section-heading, .panel-heading, .dashboard-heading, .reservations-header,
+  .services-header, .payments-header) { margin-bottom: 18px; }
+
+body :is(.sidebar, .reception-sidebar, .staff-sidebar, body > .container > aside) {
+  width: var(--ui-sidebar-width);
+}
+body :is(.topbar, .reception-topbar, .staff-topbar, body > .container > header) {
+  left: var(--ui-sidebar-width);
+  height: var(--ui-topbar-height);
+  min-height: var(--ui-topbar-height);
+  padding-inline: 28px;
+}
+body :is(.dashboard-content, .reception-main, .staff-main, .main-container,
+  body > .container > main) {
+  margin-left: var(--ui-sidebar-width);
+  padding: calc(var(--ui-topbar-height) + 30px) 28px 32px;
+}
+body :is(.dashboard-heading, .metric-grid, .dashboard-grid, .panel,
+  .reservations-panel, .panel-section, .recent-panel, .page-shell,
+  .staff-container, .main-container, .rooms-page, .reservations-page,
+  .payments-page, .services-page) { max-width: var(--ui-content-width); }
+body :is(.metric-grid, .static-cards) { gap: 14px; }
+body :is(.dashboard-grid, .overview-grid) { gap: 18px; }
+
+body .form-actions,
+body .reservation-form-actions,
+body .service-form-actions,
+body .payment-form-actions {
+  min-height: var(--ui-control-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+body :is(.search, .table-controls, .report-controls, .room-filters) { gap: 10px; }
+
+@media (max-width: 900px) {
+  body :is(.metric-grid, .static-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body :is(.dashboard-grid, .overview-grid, .settings-grid) { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  :root { --ui-sidebar-width: 70px; }
+  body :is(.sidebar, .reception-sidebar, .staff-sidebar, body > .container > aside) {
+    width: var(--ui-sidebar-width);
+  }
+  body :is(.topbar, .reception-topbar, .staff-topbar, body > .container > header) {
+    left: var(--ui-sidebar-width);
+    width: calc(100% - var(--ui-sidebar-width));
+    height: 68px;
+    min-height: 68px;
+    padding-inline: 14px;
+  }
+  body :is(.dashboard-content, .reception-main, .staff-main, .main-container,
+    body > .container > main) {
+    margin-left: var(--ui-sidebar-width);
+    width: calc(100% - var(--ui-sidebar-width));
+    padding: 98px 14px 24px;
+  }
+  body :is(.metric-grid, .static-cards, .room-grid, .service-form,
+    .reservation-page-grid, .manager-form-grid, .settings-grid) {
+    grid-template-columns: 1fr;
+  }
+  body :is(.recent-panel, .panel, .payment-form-panel, .reservations-panel,
+    .service-workspace, .reservation-workspace) { padding: 14px; }
+  body table { min-width: 620px; }
+}

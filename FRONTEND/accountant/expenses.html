@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Expenses | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="accountant.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="accountant-panel" data-page="expenses">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Expenses</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Accountant navigation">
+			<a href="dashboard.html">Dashboard</a>
+			<a href="payments.html">Payments</a>
+			<a href="invoices.html">Invoices</a>
+			<a class="active" href="expenses.html">Expenses</a>
+			<a href="payroll.html">Payroll</a>
+			<a href="reports.html">Reports</a>
+			<a href="settings.html">Settings</a>
+		</nav>
+		<div class="accountant-card">
+			<span class="avatar" id="accountant-avatar">A</span>
+			<div>
+				<strong id="accountant-name">Accountant</strong>
+				<small id="accountant-role">Accounting</small>
+			</div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content">
+		<section class="page-header">
+			<div>
+				<p class="eyebrow">Operations</p>
+				<h1>Expense tracking</h1>
+				<p>Record expenses, then generate a printable receipt for each entry.</p>
+			</div>
+			<div class="toolbar">
+				<label class="search-label" for="expense-search">Search<input type="search" id="expense-search" placeholder="Vendor / reference"></label>
+			</div>
+		</section>
+
+		<section class="accounting-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Record</p>
+						<h3>Add expense</h3>
+					</div>
+				</div>
+
+				<form id="expense-form" class="form-stack">
+					<div class="form-grid">
+						<label>Vendor name<input type="text" name="vendor_name" placeholder="e.g. Metro Fuel Ltd" required></label>
+						<label>Expense ID<input type="text" name="expense_id" placeholder="EXP-110" required></label>
+						<label>Category<select name="category">
+							<option selected>Supplies</option>
+							<option>Utilities</option>
+							<option>Maintenance</option>
+							<option>Marketing</option>
+						</select></label>
+						<label>Expense date<input type="date" name="expense_date" required></label>
+						<label>Amount (KES)<input type="number" name="amount" min="0" step="0.01" placeholder="24000" required></label>
+						<label>Payment method<select name="payment_method">
+							<option selected>Bank transfer</option>
+							<option>Cash</option>
+							<option>Card</option>
+						</select></label>
+						<label class="full-width">Description<textarea name="description" placeholder="Brief description of the expense or invoice."></textarea></label>
+					</div>
+
+					<div class="form-actions">
+						<button type="reset" class="secondary-button">Clear</button>
+						<button type="submit" class="primary-button">Record expense</button>
+					</div>
+					<p class="form-feedback" id="expense-feedback" role="status"></p>
+				</form>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Overview</p>
+						<h3>Expense summary</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Monthly spend</span><strong>Ksh 1.94M</strong></li>
+					<li class="summary-item"><span>Approved</span><strong>73%</strong></li>
+					<li class="summary-item"><span>Open claims</span><strong>11</strong></li>
+					<li class="summary-item"><span>Budget variance</span><strong>-4.6%</strong></li>
+				</ul>
+			</article>
+		</section>
+
+		<section class="table-panel" style="width: 100%;margin-left: 0;">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Ledger</p>
+						<h3>Expense register</h3>
+					</div>
+					<div class="table-controls">
+						<label for="expense-status-filter">Status</label>
+						<select id="expense-status-filter">
+							<option value="all">All</option>
+							<option value="recorded">Recorded</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="table-wrapper">
+					<table id="expense-table">
+						<thead>
+							<tr>
+								<th>Expense</th>
+								<th>Vendor</th>
+								<th>Date</th>
+								<th>Category</th>
+								<th>Amount</th>
+								<th>Receipt</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script src="accountant.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

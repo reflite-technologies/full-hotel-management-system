@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Staff Dashboard | REFLITE</title>
+  <link rel="stylesheet" href="staff.css">
+  <link rel="shortcut icon" href="../IMAGES/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="staff-panel" data-page="dashboard">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+  <header class="staff-topbar">
+    <div class="topbar-title"><span class="dashboard-eyebrow">REFLITE HOTEL</span><h1>Staff Dashboard</h1></div>
+    <div class="topbar-actions">
+      <span class="live-clock" id="live-clock">--:--:--</span>
+      <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+      <button class="sign-out" id="sign-out" type="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Sign out</span></button>
+    </div>
+  </header>
+  <aside class="staff-sidebar">
+    <a class="staff-brand" href="dashboard.html"><img src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span>Reflite Hotel</span></a>
+    <nav aria-label="Staff navigation">
+      <a class="active" aria-current="page" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Dashboard</a>
+      <a href="tasks.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Tasks</a>
+      <a href="schedule.html"><i class="fa-regular fa-calendar" aria-hidden="true"></i>Schedule</a>
+      <a href="attendance.html"><i class="fa-regular fa-clock" aria-hidden="true"></i>Attendance</a>
+      <a href="profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i>Profile</a>
+      <a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a>
+    </nav>
+    <div class="staff-identity"><span class="avatar" id="staff-avatar">S</span><span><strong id="staff-name">Staff member</strong><small id="staff-role">Hotel staff</small></span></div>
+  </aside>
+
+  <main class="staff-main">
+    <div class="staff-container">
+      <section class="staff-welcome staff-dashboard-banner">
+        <div class="banner-image" aria-hidden="true">
+          <img src="../IMAGES/banner-1.jpeg" alt="">
+          <img src="../IMAGES/banner-2.jpeg" alt="">
+          <img src="../IMAGES/banner-3.jpeg" alt="">
+          <img src="../IMAGES/banner-4.jpeg" alt="">
+        </div>
+        <div class="staff-banner-copy"><p class="dashboard-eyebrow">STAFF PORTAL</p><h2>Welcome, <span id="welcome-name">Staff member</span></h2><p>Keep your shift, tasks, and hotel operations up to date.</p></div>
+        <button type="button" class="secondary-button" id="refresh-dashboard"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button>
+      </section>
+      <p class="staff-error" id="staff-error" role="alert" hidden></p>
+
+      <section class="staff-metrics" aria-label="Staff summary">
+        <article class="metric-card"><span>Attendance status</span><strong id="metric-attendance">Loading</strong><small id="metric-clock-in">—</small></article>
+        <article class="metric-card metric-green"><span>Open tasks</span><strong id="metric-open-tasks">—</strong><small><span id="metric-due-today">—</span> due today</small></article>
+        <article class="metric-card metric-orange"><span>In progress</span><strong id="metric-in-progress">—</strong><small>Assigned tasks</small></article>
+        <article class="metric-card metric-red"><span>Overdue tasks</span><strong id="metric-overdue">—</strong><small>Follow up with your supervisor</small></article>
+      </section>
+
+      <section class="staff-grid">
+        <article class="staff-card-panel">
+          <div class="panel-heading"><div><p class="dashboard-eyebrow">SHIFT</p><h3>My attendance</h3></div><span class="panel-badge">View only</span></div>
+          <div class="summary-list">
+            <div><span>Status</span><strong id="view-attendance-status">—</strong></div>
+            <div><span>Clock-in</span><strong id="view-attendance-clock-in">—</strong></div>
+          </div>
+          <p class="empty-state">Attendance is marked by the receptionist. You can review your records on the Attendance page.</p>
+        </article>
+        <article class="staff-card-panel">
+          <div class="panel-heading"><div><p class="dashboard-eyebrow">OVERVIEW</p><h3>Today’s workload</h3></div></div>
+          <div class="summary-list">
+            <div><span>Tasks due today</span><strong id="workload-due">—</strong></div>
+            <div><span>Tasks in progress</span><strong id="workload-progress">—</strong></div>
+            <div><span>Open tasks</span><strong id="workload-open">—</strong></div>
+            <div><span>Overdue tasks</span><strong id="workload-overdue">—</strong></div>
+          </div>
+          <a class="primary-link" href="tasks.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> View and update tasks</a>
+        </article>
+      </section>
+
+      <section class="staff-card-panel table-panel">
+        <div class="panel-heading"><div><p class="dashboard-eyebrow">ASSIGNED WORK</p><h3>My tasks</h3></div><a class="text-link" href="tasks.html">Manage tasks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="table-wrapper"><table><thead><tr><th>Task</th><th>Room / area</th><th>Priority</th><th>Due</th><th>Status</th></tr></thead><tbody id="dashboard-task-rows"></tbody></table></div>
+        <p class="empty-state" id="dashboard-task-empty">No tasks assigned yet.</p>
+      </section>
+    </div>
+  </main>
+  <script src="staff.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

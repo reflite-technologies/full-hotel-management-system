@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manager Staff | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="manager.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="manager-panel" data-page="staff">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div><p class="eyebrow" id="hotel-name-top">Your hotel</p><h1>Staff Roster</h1></div>
+		<div class="topbar-actions"><span class="live-clock" id="live-clock">00:00:00</span><a class="header-link" href="dashboard.html">Dashboard</a><button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button type="button" class="sign-out" id="sign-out">Sign out</button></div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Manager navigation">
+			<a href="dashboard.html">Dashboard</a><a href="operations.html">Operations</a><a href="reservations.html">Reservations</a><a class="active" href="staff.html">Staff</a><a href="reports.html">Reports</a><a href="settings.html">Settings</a>
+		</nav>
+		<div class="manager-card"><span class="avatar" id="manager-avatar">M</span><div><strong id="manager-name">Hotel Manager</strong><small id="manager-role">Manager</small></div></div>
+	</aside>
+
+	<main class="dashboard-content manager-staff-page">
+		<p class="manager-error" id="manager-error" role="alert" hidden></p>
+		<section class="dashboard-heading">
+			<div><p class="eyebrow">People operations</p><h2>Staff management</h2><p>Track team assignments, coverage, and attendance across departments.</p></div>
+			<div class="operations-summary"><span><strong id="total-staff-count">0</strong> team members</span><span><strong id="active-staff-count">0</strong> active</span></div>
+		</section>
+
+		<section class="metric-grid operations-metrics" aria-label="Staff summary">
+			<article class="metric-card metric-blue"><span>Total team</span><strong id="staff-total">0</strong><small>Across all departments</small></article>
+			<article class="metric-card metric-green"><span>Active staff</span><strong id="staff-active">0</strong><small>Available for assignments</small></article>
+			<article class="metric-card metric-orange"><span>On leave</span><strong id="staff-leave">0</strong><small>Currently on leave</small></article>
+			<article class="metric-card metric-red"><span>Inactive staff</span><strong id="open-role-count">0</strong><small>Not currently assigned</small></article>
+		</section>
+
+		<section class="panel manager-table-panel staff-schedule-requests" aria-labelledby="schedule-requests-title">
+			<div class="panel-heading">
+				<div><p class="eyebrow">STAFF AVAILABILITY</p><h3 id="schedule-requests-title">Leave and schedule requests</h3></div>
+				<button class="row-action" type="button" id="refresh-schedule-requests">Refresh requests</button>
+			</div>
+			<p class="form-feedback" id="schedule-request-feedback" role="status" aria-live="polite"></p>
+			<div class="table-wrapper">
+				<table id="staff-schedule-request-table">
+					<thead><tr><th>Staff member</th><th>Request</th><th>Leave period / date</th><th>Preferred shift</th><th>Reason</th><th>Status</th><th>Review</th></tr></thead>
+					<tbody id="staff-schedule-request-rows"><tr><td class="empty-state" colspan="7">Loading schedule requests…</td></tr></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="panel operations-table-panel">
+			<div class="panel-heading">
+				<div><p class="eyebrow">Roster overview</p><h3>Department coverage</h3></div>
+				<div class="table-controls">
+					<label for="staff-department-filter">Department</label>
+					<select id="staff-department-filter">
+						<option value="all">All departments</option>
+						<option value="front desk">Front desk</option>
+						<option value="housekeeping">Housekeeping</option>
+						<option value="kitchen">Kitchen</option>
+						<option value="security">Security</option>
+					</select>
+					<label for="staff-status-filter">Status</label>
+					<select id="staff-status-filter">
+						<option value="all">All statuses</option>
+						<option value="active">Active</option>
+						<option value="on leave">On leave</option>
+						<option value="inactive">Inactive</option>
+					</select>
+					<label class="search-label" for="staff-search">Search<input type="search" id="staff-search" placeholder="Name or role"></label>
+				</div>
+			</div>
+			<div class="table-wrapper">
+				<table id="staff-table">
+					<thead>
+						<tr>
+							<th>Employee</th>
+							<th>Role</th>
+							<th>Department</th>
+							<th>Shift</th>
+							<th>Phone</th>
+							<th>Status</th>
+							<th>Assigned area</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody><tr><td class="empty-state" colspan="8">Loading staff roster…</td></tr></tbody>
+				</table>
+				<p class="empty-state" id="no-staff-results" hidden>No staff match the selected filters.</p>
+			</div>
+		</section>
+
+		<section class="reservation-form-panel">
+			<article class="panel">
+				<div class="panel-heading"><div><p class="eyebrow">Assign team member</p><h3>Staff details</h3></div><span class="panel-badge">Manager access</span></div>
+				<form id="manager-staff-form" class="operations-task-form">
+					<div class="manager-form-grid">
+						<label>Employee ID *<input type="text" name="employee_id" placeholder="EMP-015" maxlength="64" required></label>
+						<label>Full name *<input type="text" name="full_name" placeholder="e.g. Anne Wanjiru" required></label>
+						<label>Role *<input type="text" name="role" placeholder="Housekeeping supervisor" required></label>
+						<label>Department *<select name="department" required>
+							<option value="Front desk">Front desk</option>
+							<option value="Housekeeping">Housekeeping</option>
+							<option value="Kitchen">Kitchen</option>
+							<option value="Security">Security</option>
+							<option value="Management">Management</option>
+						</select></label>
+						<label>Shift *<select name="shift" required>
+							<option value="Morning">Morning</option>
+							<option value="Evening">Evening</option>
+							<option value="Night">Night</option>
+						</select></label>
+						<label>Phone *<input type="tel" name="phone" placeholder="07xx xxx xxx" required></label>
+						<label>Status *<select name="status" required>
+							<option value="Active">Active</option>
+							<option value="On leave">On leave</option>
+							<option value="Inactive">Inactive</option>
+						</select></label>
+						<label>Assigned area *<input type="text" name="assigned_area" placeholder="e.g. Lobby / Floor 2" required></label>
+						<label>Reporting line<select name="reporting_line">
+							<option value="Front office manager">Front office manager</option>
+							<option value="Housekeeping supervisor">Housekeeping supervisor</option>
+							<option value="Head chef">Head chef</option>
+							<option value="Security lead">Security lead</option>
+							<option value="Operations manager">Operations manager</option>
+						</select></label>
+						<label class="manager-field-wide">Key skills / certifications<textarea name="skills" rows="3" maxlength="2000" placeholder="Describe key duties, training, or certifications"></textarea></label>
+					</div>
+					<div class="manager-form-actions">
+						<button type="reset" class="secondary-button">Clear form</button>
+						<button type="submit" class="primary-button">Save staff</button>
+					</div>
+					<p class="form-feedback" id="staff-form-feedback" role="status"></p>
+				</form>
+			</article>
+		</section>
+	</main>
+	<script src="manager.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

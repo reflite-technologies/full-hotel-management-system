@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Accountant Dashboard | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="accountant.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="accountant-panel" data-page="dashboard">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Accountant Dashboard</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Accountant navigation">
+			<a class="active" href="dashboard.html">Dashboard</a>
+			<a href="payments.html">Payments</a>
+			<a href="invoices.html">Invoices</a>
+			<a href="expenses.html">Expenses</a>
+			<a href="payroll.html">Payroll</a>
+			<a href="reports.html">Reports</a>
+			<a href="settings.html">Settings</a>
+		</nav>
+		<div class="accountant-card">
+			<span class="avatar" id="accountant-avatar">A</span>
+			<div>
+				<strong id="accountant-name">Accountant</strong>
+				<small id="accountant-role">Accounting</small>
+			</div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content">
+		<section class="dashboard-heading">
+			<div>
+				<p class="eyebrow" id="finance-date-label">Monday, 14 September 2026</p>
+				<h2>Good morning, Jane</h2>
+				<p>Track payments, expenses, payroll, and monthly hotel performance.</p>
+			</div>
+			<div class="report-controls">
+				<label for="finance-date">Report date</label>
+				<input type="date" id="finance-date">
+			</div>
+		</section>
+
+		<section class="metric-grid" aria-label="Finance summary">
+			<article class="metric-card metric-blue">
+				<span>Cash in hand</span>
+				<strong>Ksh 1,240,500</strong>
+				<small>+8.4% vs last week</small>
+			</article>
+			<article class="metric-card metric-green">
+				<span>Monthly revenue</span>
+				<strong>Ksh 4,860,200</strong>
+				<small>Monthly revenue target</small>
+			</article>
+			<article class="metric-card metric-orange">
+				<span>Outstanding invoices</span>
+				<strong>14</strong>
+				<small>Due in 7 days</small>
+			</article>
+			<article class="metric-card metric-red">
+				<span>Operating costs</span>
+				<strong>Ksh 1,942,000</strong>
+				<small>+3.1% above forecast</small>
+			</article>
+		</section>
+
+		<section class="dashboard-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Receivables</p>
+						<h3>Latest payment activity</h3>
+					</div>
+					<span class="panel-badge">Today</span>
+				</div>
+
+				<div class="table-wrapper">
+					<table>
+						<thead>
+							<tr>
+								<th>Guest</th>
+								<th>Invoice / Receipt</th>
+								<th>Amount</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Reflex Murunga</td>
+								<td>INV-2041</td>
+								<td>Ksh 72,500</td>
+								<td><span class="status-pill paid">Paid</span></td>
+							</tr>
+							<tr>
+								<td>Grace Wambui</td>
+								<td>INV-2043</td>
+								<td>Ksh 54,000</td>
+								<td><span class="status-pill pending">Pending</span></td>
+							</tr>
+							<tr>
+								<td>Daniel Otieno</td>
+								<td>INV-2046</td>
+								<td>Ksh 31,200</td>
+								<td><span class="status-pill review">Review</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Key metrics</p>
+						<h3>Financial highlights</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Room revenue</span><strong>Ksh 2.4M</strong></li>
+					<li class="summary-item"><span>Food & beverage</span><strong>Ksh 1.1M</strong></li>
+					<li class="summary-item"><span>Payroll cost</span><strong>Ksh 840K</strong></li>
+					<li class="summary-item"><span>Net margin</span><strong>34.2%</strong></li>
+				</ul>
+			</article>
+		</section>
+
+		<section class="dashboard-grid lower-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Approvals</p>
+						<h3>Expense approvals</h3>
+					</div>
+					<span class="panel-badge">06 pending</span>
+				</div>
+
+				<ul class="task-list">
+					<li>
+						<span>
+							<strong>Housekeeping supplies</strong>
+							<small>Supplier: Nairobi Supply Co.</small>
+						</span>
+						<span class="status-pill review">Awaiting</span>
+					</li>
+					<li>
+						<span>
+							<strong>Generator fuel</strong>
+							<small>Vendor: Metro Fuel Ltd</small>
+						</span>
+						<span class="status-pill pending">Pending</span>
+					</li>
+					<li>
+						<span>
+							<strong>Staff uniforms</strong>
+							<small>Order #UN-118</small>
+						</span>
+						<span class="status-pill paid">Approved</span>
+					</li>
+				</ul>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Quick tools</p>
+						<h3>Actions</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Generate invoice</span><a href="invoices.html" class="primary-link">Open</a></li>
+					<li class="summary-item"><span>Record payment</span><a href="payments.html" class="primary-link">Open</a></li>
+					<li class="summary-item"><span>Payroll summary</span><a href="payroll.html" class="primary-link">Open</a></li>
+					<li class="summary-item"><span>Export report</span><a href="reports.html" class="primary-link">Open</a></li>
+				</ul>
+			</article>
+		</section>
+	</main>
+
+	<script src="accountant.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

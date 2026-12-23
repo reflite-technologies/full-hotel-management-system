@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Reports &amp; Analytics | REFLITE Super Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reports-analytics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="reports-body">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header>
+        <a class="notification" href="dashboard.html" aria-label="Go to dashboard">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        </a>
+        <div class="user-details" role="button" tabindex="0" aria-expanded="false" aria-controls="profile-menu" aria-label="Open profile menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="caret"><i class="fa fa-caret-down" aria-hidden="true"></i></div>
+        </div>
+        <div class="drop-down" id="profile-menu">
+            <div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div>
+            <div class="user-information">
+                <h3 class="name">Super Admin</h3>
+                <p class="email">Administrator account</p>
+                <p class="role">Super Admin</p>
+            </div>
+            <div class="buttons">
+                <button class="log-out" type="button"><i class="fa fa-power-off" aria-hidden="true"></i> Log-out</button>
+            </div>
+        </div>
+        <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <aside>
+        <div class="logo"><img src="../IMAGES/logo.png" alt="REFLITE" style="filter: drop-shadow(1px 1px 1px #fff);"></div>
+        <nav aria-label="Super admin navigation">
+            <ul>
+                <li><a href="dashboard.html"><i class="fa-solid fa-home" aria-hidden="true"></i> Dashboard</a></li>
+                <li><a href="hotel-management.html"><i class="fa-solid fa-hotel" aria-hidden="true"></i> Hotel Management</a></li>
+                <li><a href="user-management.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Users Management</a></li>
+                <li><a href="reservation-management.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservation Management</a></li>
+                <li><a href="payment-finances.html"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Payment &amp; Finances</a></li>
+                <li><a href="reports-analytics.html" class="active" aria-current="page"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; Analytics</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+                <li><a href="../LOG-IN%20PAGE/log-in_page.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <h1>Reflite Technologies</h1>
+        <h2>Technology . Creativity . Innovation</h2>
+    </aside>
+
+    <main>
+        <div class="container reports-page">
+            <section class="reports-print-brand" aria-label="Company report branding">
+                <img src="../IMAGES/logo.png" alt="REFLITE logo">
+                <div>
+                    <strong>Reflite Technologies</strong>
+                    <span>Technology . Creativity . Innovation</span>
+                </div>
+                <div class="reports-print-title">
+                    <strong>Reports &amp; Analytics</strong>
+                    <span id="reports-print-period">All available history</span>
+                </div>
+            </section>
+
+            <section class="reports-banner" aria-labelledby="reports-title">
+                <div>
+                    <p class="reports-breadcrumb"><a href="dashboard.html">Dashboard</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Reports &amp; Analytics</p>
+                    <h1 id="reports-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports &amp; <span>Analytics</span></h1>
+                    <p>Understand booking trends and compare performance across your hotel portfolio.</p>
+                </div>
+                <div class="reports-banner-icon" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></div>
+            </section>
+
+            <p class="reports-message" id="reports-message" role="status" aria-live="polite" hidden></p>
+
+            <section class="reports-filters" aria-label="Report filters">
+                <div class="reports-filter-heading">
+                    <div><p class="reports-eyebrow">CUSTOMIZE YOUR REPORT</p><h2>Reporting period</h2></div>
+                    <button class="reports-button primary" id="reports-refresh" type="button">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i> Apply filters
+                    </button>
+                </div>
+                <div class="reports-filter-controls">
+                    <label for="reports-hotel">Property
+                        <select id="reports-hotel"><option value="">All properties</option></select>
+                    </label>
+                    <label for="reports-date-from">From
+                        <input id="reports-date-from" type="date">
+                    </label>
+                    <label for="reports-date-to">To
+                        <input id="reports-date-to" type="date">
+                    </label>
+                    <p>Dates are based on reservation creation date. Leave blank for all available history.</p>
+                </div>
+            </section>
+
+            <section class="reports-kpi-grid" aria-label="Platform report summary">
+                <article class="reports-kpi-card">
+                    <span class="reports-kpi-icon reservations"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+                    <div><p>Reservations</p><strong id="report-total-reservations">—</strong><span>Within selected period</span></div>
+                </article>
+                <article class="reports-kpi-card">
+                    <span class="reports-kpi-icon booking-value"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+                    <div><p>Booking value</p><strong id="report-booking-value">—</strong><span>Excludes cancelled bookings</span></div>
+                </article>
+                <article class="reports-kpi-card">
+                    <span class="reports-kpi-icon guests"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+                    <div><p>Unique guests</p><strong id="report-unique-guests">—</strong><span>With reservations in period</span></div>
+                </article>
+                <article class="reports-kpi-card">
+                    <span class="reports-kpi-icon average"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+                    <div><p>Average booking</p><strong id="report-average-booking">—</strong><span>Non-cancelled reservations</span></div>
+                </article>
+                <article class="reports-kpi-card">
+                    <span class="reports-kpi-icon hotels"><i class="fa-solid fa-hotel" aria-hidden="true"></i></span>
+                    <div><p>Properties</p><strong id="report-total-hotels">—</strong><span>In selected scope</span></div>
+                </article>
+            </section>
+
+            <section class="reports-directory" aria-labelledby="property-performance-title">
+                <div class="reports-directory-heading">
+                    <div>
+                        <p class="reports-eyebrow">PROPERTY COMPARISON</p>
+                        <h2 id="property-performance-title">Hotel performance</h2>
+                        <p>Compare bookings, guests, and booking value for each property.</p>
+                    </div>
+                    <div class="reports-export-actions" aria-label="Export report">
+                        <button class="reports-button secondary" id="reports-export-excel" type="button" disabled>
+                            <i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel
+                        </button>
+                        <button class="reports-button secondary" id="reports-export-word" type="button" disabled>
+                            <i class="fa-solid fa-file-word" aria-hidden="true"></i> Word
+                        </button>
+                        <button class="reports-button secondary" id="reports-export-pdf" type="button" disabled>
+                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF
+                        </button>
+                        <button class="reports-button primary" id="reports-print" type="button" disabled>
+                            <i class="fa-solid fa-print" aria-hidden="true"></i> Print
+                        </button>
+                    </div>
+                    <p class="reports-export-hint">PDF opens the print dialog; choose “Save as PDF”.</p>
+                </div>
+                <div class="reports-table-scroll">
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">Rooms</th>
+                                <th scope="col">Reservations</th>
+                                <th scope="col">Guests</th>
+                                <th scope="col">Confirmed</th>
+                                <th scope="col">Booking value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-hotel-table">
+                            <tr><td class="reports-table-state" colspan="6">Loading hotel performance…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="reports-insights" aria-label="Booking analytics">
+                <article class="reports-insight-card">
+                    <div class="reports-insight-heading">
+                        <div><p class="reports-eyebrow">BOOKING ACTIVITY</p><h2>Reservations over time</h2></div>
+                        <span class="reports-insight-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="reports-chart" id="reports-trend-chart" role="img" aria-label="Monthly reservation and booking value trends">Loading booking trends…</div>
+                </article>
+                <article class="reports-insight-card">
+                    <div class="reports-insight-heading">
+                        <div><p class="reports-eyebrow">BOOKING MIX</p><h2>Reservation status</h2></div>
+                        <span class="reports-insight-icon status"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="reports-chart status-chart" id="reports-status-chart" role="img" aria-label="Reservation status breakdown">Loading reservation statuses…</div>
+                </article>
+                <article class="reports-insight-card reports-property-chart-card">
+                    <div class="reports-insight-heading">
+                        <div><p class="reports-eyebrow">PROPERTY COMPARISON</p><h2>Booking value by hotel</h2></div>
+                        <span class="reports-insight-icon properties"><i class="fa-solid fa-hotel" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="reports-property-chart" id="reports-property-chart" aria-label="Booking value comparison by hotel">Loading hotel comparison…</div>
+                </article>
+            </section>
+            <p class="reports-footnote">Booking value is based on reservation totals and is not the same as collected payment revenue. For payment reports, set up the payments table on the Payment &amp; Finances page.</p>
+        </div>
+    </main>
+    <script src="/vendor/exceljs/exceljs.min.js" defer></script>
+    <script src="../reflite-report-pdf.js"></script>
+    <script src="reports-analytics.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

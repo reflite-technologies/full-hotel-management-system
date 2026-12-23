@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Profile | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="guest.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<div class="container">
+		<div class="modal-container" id="modal-container" aria-hidden="true">
+			<div class="notification-modal" id="notification-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="notification-title">
+				<div class="modal-header">
+					<button type="button" class="close" id="close-notifications" aria-label="Close notifications">&times;</button>
+					<h2 id="notification-title">Notifications</h2>
+				</div>
+				<div class="notification-content">
+					<div class="content read">
+						<p>Your profile notifications will appear here.</p>
+						<div class="meta"><span>Guest Portal</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<header>
+			<div class="title">
+				<h1 id="guest-hotel-name">REFLITE HOTEL</h1>
+				<span class="time">Guest Portal</span>
+			</div>
+			<div class="action">
+				<button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+				<button type="button" class="notification" id="notification-button" aria-label="Open notifications">&#128276; <span class="not-count">0</span></button>
+				<button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+			</div>
+		</header>
+
+		<aside>
+			<div class="guest-hotel-brand">
+				<img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);">
+			</div>
+			<nav>
+				<ul>
+					<li><a href="dashboard.html">Dashboard</a></li>
+					<li><a href="rooms.html">Rooms</a></li>
+					<li><a href="reservations.html">My Reservations</a></li>
+					<li><a href="payments.html">Payments</a></li>
+					<li><a href="services.html">Services</a></li>
+					<li class="active"><a href="profile.html">Profile</a></li>
+					<li><a href="settings.html">Settings</a></li>
+				</ul>
+			</nav>
+		</aside>
+
+		<main class="profile-page">
+			<div class="profile-header">
+				<div>
+					<h1>My Profile</h1>
+					<p>Keep your guest information and preferences up to date.</p>
+				</div>
+				<a class="back-link" href="dashboard.html">Back to Dashboard</a>
+			</div>
+
+			<section class="profile-layout">
+				<div class="profile-overview">
+					<div class="profile-avatar"><span id="profile-avatar-initials">G</span><img id="profile-avatar-image" alt="Profile photo" hidden></div>
+					<label class="photo-picker" for="profile-photo">Choose display photo</label>
+					<input type="file" id="profile-photo" accept="image/png,image/jpeg,image/webp" hidden>
+					<button type="button" id="remove-profile-photo" class="remove-photo" hidden>Remove photo</button>
+					<h2>Guest</h2>
+					<p>Guest account</p>
+					<div class="profile-overview-item"><span>Member since</span><strong id="profile-created-at">—</strong></div>
+					<div class="profile-overview-item"><span>Reservations</span><strong>See My Reservations</strong></div>
+					<div class="profile-overview-item"><span>Account status</span><strong class="profile-status">Active</strong></div>
+				</div>
+
+				<form id="profile-form" class="profile-workspace">
+					<div class="profile-section-heading">
+						<div>
+							<h2>Personal information</h2>
+							<p>Fields marked as required must be completed.</p>
+						</div>
+					</div>
+					<div class="profile-page-grid">
+						<div class="profile-field">
+							<label for="profile-full-name">Full name</label>
+							<input type="text" id="profile-full-name" name="full_name" autocomplete="name" required>
+						</div>
+						<div class="profile-field">
+							<label for="profile-email">Email address</label>
+							<input type="email" id="profile-email" name="email" autocomplete="email" required>
+						</div>
+						<div class="profile-field">
+							<label for="profile-phone">Phone number</label>
+							<input type="tel" id="profile-phone" name="phone" placeholder="+254 712 345 678" autocomplete="tel" required>
+						</div>
+						<div class="profile-field">
+							<label for="profile-date-of-birth">Date of birth</label>
+							<input type="date" id="profile-date-of-birth" name="date_of_birth">
+						</div>
+						<div class="profile-field profile-field-wide">
+							<label for="profile-address">Address</label>
+							<input type="text" id="profile-address" name="address" placeholder="Street, city, country" autocomplete="street-address">
+						</div>
+					</div>
+
+					<div class="profile-section-heading profile-section-heading-spaced">
+						<div>
+							<h2>Stay preferences</h2>
+							<p>Help us prepare a more comfortable visit.</p>
+						</div>
+					</div>
+					<div class="profile-page-grid">
+						<div class="profile-field">
+							<label for="profile-language">Preferred language</label>
+							<select id="profile-language" name="language">
+								<option value="English" selected>English</option>
+								<option value="Swahili">Swahili</option>
+							</select>
+						</div>
+						<div class="profile-field">
+							<label for="profile-room-preference">Room preference</label>
+							<select id="profile-room-preference" name="room_preference">
+								<option value="No preference" selected>No preference</option>
+								<option value="Quiet room">Quiet room</option>
+								<option value="High floor">High floor</option>
+								<option value="Near elevator">Near elevator</option>
+							</select>
+						</div>
+						<div class="profile-field profile-field-wide">
+							<label for="profile-emergency-contact">Emergency contact</label>
+							<input type="text" id="profile-emergency-contact" name="emergency_contact" placeholder="Name and phone number">
+						</div>
+					</div>
+
+					<div class="profile-section-heading profile-section-heading-spaced">
+						<div>
+							<h2>Change password</h2>
+							<p>Leave these fields blank to keep your current password.</p>
+						</div>
+					</div>
+					<div class="profile-page-grid">
+						<div class="profile-field">
+							<label for="profile-current-password">Current password</label>
+							<input type="password" id="profile-current-password" name="current_password" autocomplete="current-password">
+						</div>
+						<div class="profile-field">
+							<label for="profile-new-password">New password</label>
+							<input type="password" id="profile-new-password" name="new_password" minlength="8" autocomplete="new-password">
+						</div>
+						<div class="profile-field">
+							<label for="profile-confirm-password">Confirm new password</label>
+							<input type="password" id="profile-confirm-password" name="confirm_password" minlength="8" autocomplete="new-password">
+						</div>
+					</div>
+
+					<div class="profile-form-actions">
+						<button type="reset" class="secondary-action">Reset</button>
+						<button type="submit" class="primary-action">Save Profile</button>
+					</div>
+				</form>
+			</section>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Guest Services | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="guest.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<div class="container">
+		<div class="modal-container" id="modal-container" aria-hidden="true">
+			<div class="notification-modal" id="notification-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="notification-title">
+				<div class="modal-header">
+					<button type="button" class="close" id="close-notifications" aria-label="Close notifications">&times;</button>
+					<h2 id="notification-title">Notifications</h2>
+				</div>
+				<div class="notification-content">
+					<div class="content read">
+						<p>Your service requests will appear here.</p>
+						<div class="meta"><span>Guest Portal</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<header>
+			<div class="title">
+				<h1 id="guest-hotel-name">REFLITE HOTEL</h1>
+				<span class="time">Guest Portal</span>
+			</div>
+			<div class="action">
+				<button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+				<button type="button" class="notification" id="notification-button" aria-label="Open notifications">&#128276; <span class="not-count">0</span></button>
+				<button type="button" id="sign-out-btn" class="exit-btn">Sign-out</button>
+			</div>
+		</header>
+
+		<aside>
+			<div class="guest-hotel-brand">
+				<img id="guest-hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);">
+			</div>
+			<nav>
+				<ul>
+					<li><a href="dashboard.html">Dashboard</a></li>
+					<li><a href="rooms.html">Rooms</a></li>
+					<li><a href="reservations.html">My Reservations</a></li>
+					<li><a href="payments.html">Payments</a></li>
+					<li class="active"><a href="services.html">Services</a></li>
+					<li><a href="profile.html">Profile</a></li>
+					<li><a href="settings.html">Settings</a></li>
+				</ul>
+			</nav>
+		</aside>
+
+		<main class="services-page">
+			<div class="services-header">
+				<div>
+					<h1>Guest Services</h1>
+					<p>Request assistance from the comfort of your room.</p>
+				</div>
+				<a class="back-link" href="dashboard.html">Back to Dashboard</a>
+			</div>
+
+			<section class="service-options" aria-label="Available services">
+				<article class="service-option"><span class="service-icon">&#128587;</span><h2>Housekeeping</h2><p>Request cleaning or room refresh service.</p></article>
+				<article class="service-option"><span class="service-icon">&#127860;</span><h2>Room Service</h2><p>Order food and refreshments to your room.</p></article>
+				<article class="service-option"><span class="service-icon">&#128717;</span><h2>Laundry</h2><p>Arrange collection and return of laundry.</p></article>
+				<article class="service-option"><span class="service-icon">&#128663;</span><h2>Transport</h2><p>Request an airport transfer or local ride.</p></article>
+			</section>
+
+			<section class="service-workspace">
+				<div class="service-section-heading">
+					<div>
+						<h2>Request a service</h2>
+						<p>Complete the required fields and our team will respond shortly.</p>
+					</div>
+				</div>
+				<form id="service-form" class="service-page-form">
+					<div class="service-page-grid">
+						<div class="service-field">
+							<label for="service-type">Service type</label>
+							<select id="service-type" name="service_type" required>
+								<option value="" selected disabled>Select a service</option>
+								<option value="Housekeeping">Housekeeping</option>
+								<option value="Room Service">Room Service</option>
+								<option value="Extra Towels">Extra Towels</option>
+								<option value="Laundry Service">Laundry Service</option>
+								<option value="Airport Transfer">Airport Transfer</option>
+								<option value="Wake-up Call">Wake-up Call</option>
+							</select>
+						</div>
+						<div class="service-field">
+							<label for="service-room">Room number</label>
+							<input type="text" id="service-room" name="room" placeholder="Room number during your current stay" required>
+						</div>
+						<div class="service-field">
+							<label for="service-time">Preferred time</label>
+							<input type="time" id="service-time" name="preferred_time" required>
+						</div>
+						<div class="service-field">
+							<label for="service-priority">Priority</label>
+							<select id="service-priority" name="priority" required>
+								<option value="Normal" selected>Normal</option>
+								<option value="Urgent">Urgent</option>
+							</select>
+						</div>
+						<div class="service-field service-field-wide">
+							<label for="service-notes">Additional details</label>
+							<textarea id="service-notes" name="details" rows="5" placeholder="Tell us anything the team should know"></textarea>
+						</div>
+					</div>
+					<div class="service-form-actions">
+						<button type="reset" class="secondary-action">Clear Form</button>
+						<button type="submit" class="primary-action">Submit Request</button>
+					</div>
+				</form>
+			</section>
+
+			<section class="service-workspace">
+				<div class="service-section-heading"><h2>Recent requests</h2><p>Track assistance requests for your current stay.</p></div>
+				<div id="service-history" class="service-history">Loading service requests…</div>
+			</section>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REFLITE TECHNOLOGIES</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="IMAGES/favicon.png" sizes="96x96">
+    <link rel="preload" as="image" href="IMAGES/multi-property-management.webp" fetchpriority="high">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../FRONTEND/system-unified.css">
+</head>
+<body>
+    <header>
+        <div class="logo-details">
+            <a href="#home" aria-label="REFLITE home">
+                <img src="IMAGES/REFLITE-TECH.webp" alt="Reflite Logo">
+            </a>
+        </div>
+        <nav id="primaryNavigation" aria-label="Main navigation">
+            <ul>
+               <li><a href="#home" class="active">Home</a></li>
+               <li><a href="#about">About us</a></li>
+               <li><a href="#products">Our Products</a></li>
+               <li><a href="#culture">Culture</a></li>
+               <li><a href="#contact">Contacts</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a class="start" href="../FRONTEND/LOG-IN%20PAGE/log-in_page.html" id="get-started">Get Started</a>
+            <button class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <main>
+        <div class="hero" id="home">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content" id="heroContent">
+                <span id="heroSubtitle">THE FUTURE OF HOSPITALITY MANAGEMENT</span>
+                <h1 id="heroTitle">Smarter Hotel Management. Exceptional Guest Experience.</h1>
+                <p id="heroDescription">Take control of your hotel operations with one powerful platform that streamlines your workflow and enhances guest satisfaction.</p>
+                <a href="../FRONTEND/LOG-IN%20PAGE/log-in_page.html" id="heroButton">Explore Our Services</a>
+            </div>
+            <div class="hero-controls">
+                <button id="prevSlide">&#10094;</button>
+                <div id="heroIndicators"></div>
+                <button id="nextSlide">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="problem-solved">
+            <h1 class="title">Problems Solved</h1>
+            <div class="container">
+                
+                <div class="sub-container list">
+                    <div class="item active" id="management">
+                        <h1>Centralized Hotel Management</h1>
+                        <p>A multi-tenant SaaS architecture that allows hotel busineesses to manage multiple properties through one platform, with property-level data isolation and centralized administration</p>
+                    </div>
+                    <div class="item" id="reservation">
+                        <h1>Reservation and booking management</h1>
+                        <p>Centralized reservation management, real-time room availability, booking records, automated booking references and organized reservation histories</p>
+                    </div>
+                    <div class="item" id="room">
+                        <h1>Room Management</h1>
+                        <p> A centralized room management system that tracks room status, categories, pricing, availability and housekeeping operations</p>
+                    </div>
+                    
+                    <div class="item" id="operations">
+                        <h1>Organized Hotel Operations</h1>
+                        <p>A centralized management platform where authorized departments can access relevant information and coordinate their activities</p>
+                    </div>
+                </div>
+
+                <div class="sub-container display">
+                   <div class="item-details" style="display: block;" id="display-management">
+                     <div class="image">
+                        <img src="IMAGES/hotel-management.webp" alt="Analytics" loading="lazy" decoding="async">
+                    </div>
+                    <div class="content">
+                        <h2>Centralized Hotel Management</h2>
+                        <p>Managing a hotel involves coordinating reservations, rooms, guests, employees, finances and daily operations. When these activities are handled manually or through disconnected systems, hotels experience inefficiencies, financial losses and poor guest experiences.
+                            </p>
+                            <p>
+                            REFLITE Hotel Management System addresses these challenges through an integrated, centralized and intelligent management platform</p>
+                    </div>
+                   </div>
+
+                   <div class="item-details" style="display: none;" id="display-reservation">
+                    <div class="image">
+                        <img src="IMAGES/reservation-management.webp" alt="Analytics" loading="lazy" decoding="async">
+                    </div>
+                    <div class="content">
+                        <h2>Reservation Management</h2>
+                        <p>Managing reservations manually makes it difficult to maintain accurate room availability. Hotels may experience overlapping bookings, misplaced reservations and confusion during guest check-in.</p>
+
+                            <p>Our centralized reservation system helps track room availability, organize bookings, maintain reservation histories and minimize booking conflicts</p>
+                    </div>
+                   </div>
+
+                   <div class="item-details" style="display: none;" id="display-room">
+                    <div class="image">
+                        <img src="IMAGES/room-management.webp" alt="Analytics" loading="lazy" decoding="async">
+                    </div>
+                    <div class="content">
+                        <h2>Room Management</h2>
+                        <p>Managing hotel rooms involves more than simply assigning guests to available spaces. Hotel administrators must constantly monitor room availability, occupancy, reservations, pricing, maintenance and housekeeping activities. Without a reliable management system, these processes can become disorganized, resulting in booking conflicts, delayed check-ins and poor utilization of hotel resources.</p>
+                        <p>
+REFLITE Hotel Management System simplifies room management by providing a centralized environment where hotel administrators can create, organize, monitor and manage their accommodation facilities in real time.</p>
+                    </div>
+                   </div>
+
+                    <div class="item-details" style="display: none;" id="display-operations">
+                    <div class="image">
+                        <img src="IMAGES/organised-operations.webp" alt="Analytics" loading="lazy" decoding="async">
+                    </div>
+                    <div class="content">
+                        <h2>Organized Operations</h2>
+                        <p>Running a hotel requires coordination between multiple departments, including reception, reservations, housekeeping, finance and administration. When these departments operate independently using paperwork, spreadsheets or disconnected applications, information becomes fragmented, communication slows down and operational efficiency suffers.</p>
+                        <p>
+REFLITE Hotel Management System provides a centralized management environment that connects essential hotel activities, helping teams access relevant information, coordinate responsibilities and maintain better control over daily operations.</p>
+                    </div>
+                   </div>
+
+                </div>
+            </div>
+        </div>
+
+        <section class="about-section" id="about" aria-labelledby="aboutTitle">
+            <div class="about-media">
+                <img src="IMAGES/hotel-management.webp" alt="Hotel team using REFLITE" loading="lazy" decoding="async">
+                <div class="about-badge">
+                    <strong>One</strong>
+                    <span>Connected Platform</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <p class="section-eyebrow">ABOUT REFLITE</p>
+                <h2 id="aboutTitle">Hospitality technology built around real hotel operations</h2>
+                <p>REFLITE brings people, properties and processes together. Our platform reduces repetitive work while giving hotel teams the visibility they need to deliver consistent guest experiences.</p>
+                <div class="about-metrics">
+                    <div><strong data-count="24">24</strong><span>Hour operations</span></div>
+                    <div><strong data-count="100">100%</strong><span>Centralized control</span></div>
+                    <div><strong data-count="1">1</strong><span>Unified workspace</span></div>
+                </div>
+                <a class="section-button" href="#products">Explore the platform <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </section>
+
+        <section class="products-section" id="products" aria-labelledby="productsTitle">
+            <div class="products-heading">
+                <p class="section-eyebrow">OUR PRODUCTS</p>
+                <h2 id="productsTitle">A complete toolkit for modern hospitality</h2>
+                <p>Purpose-built modules work together to simplify every stage of the guest journey.</p>
+            </div>
+            <div class="products-grid">
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="IMAGES/reservation-management.webp" alt="Reservation management" loading="lazy" decoding="async">
+                        <span>01</span>
+                    </div>
+                    <div class="product-content">
+                        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                        <h3>Reservation Suite</h3>
+                        <p>Manage bookings, availability, guest records and stay histories from one organized workspace.</p>
+                        <a href="#contact">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="IMAGES/room-management.webp" alt="Room management" loading="lazy" decoding="async">
+                        <span>02</span>
+                    </div>
+                    <div class="product-content">
+                        <i class="fa-solid fa-bed" aria-hidden="true"></i>
+                        <h3>Rooms &amp; Housekeeping</h3>
+                        <p>Coordinate room readiness, maintenance, categories, pricing and housekeeping activities.</p>
+                        <a href="#contact">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="IMAGES/analytics.webp" alt="Hotel analytics" loading="lazy" decoding="async">
+                        <span>03</span>
+                    </div>
+                    <div class="product-content">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h3>Performance Insights</h3>
+                        <p>Turn occupancy and revenue data into clear reports that help teams make faster decisions.</p>
+                        <a href="#contact">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="core-features" aria-labelledby="coreFeaturesTitle">
+            <div class="core-features-heading">
+                <p class="core-features-eyebrow">REFLITE HOTEL MANAGEMENT SYSTEM</p>
+                <h2 id="coreFeaturesTitle">Our Core Features</h2>
+                <p>Everything your team needs to manage hotel operations in one place.</p>
+            </div>
+            <div class="core-features-grid">
+                <article class="core-feature">
+                    <i class="fa-solid fa-hotel" aria-hidden="true"></i>
+                    <h3>Centralized Management</h3>
+                    <p>Manage multiple properties from one platform, with organized property-level information and administration.</p>
+                </article>
+                <article class="core-feature">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <h3>Reservations &amp; Bookings</h3>
+                    <p>Track bookings, room availability and reservation histories to help prevent scheduling conflicts.</p>
+                </article>
+                <article class="core-feature">
+                    <i class="fa-solid fa-bed" aria-hidden="true"></i>
+                    <h3>Room &amp; Housekeeping</h3>
+                    <p>Keep room status, categories, pricing, availability and housekeeping activity up to date.</p>
+                </article>
+                <article class="core-feature">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    <h3>Coordinated Operations</h3>
+                    <p>Give hotel departments a shared place to access relevant information and coordinate daily work.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="culture-section" id="culture" aria-labelledby="cultureTitle">
+            <div class="culture-image" aria-hidden="true">
+                <img src="IMAGES/chef-2.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="culture-content">
+                <p class="section-eyebrow">THE REFLITE CULTURE</p>
+                <h2 id="cultureTitle">People first. Hospitality always.</h2>
+                <p>We believe exceptional hotel technology starts with listening. Our team works closely with operators, front desks and service teams to build tools that feel natural under real pressure.</p>
+                <div class="culture-values">
+                    <div><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span><strong>Curious</strong>We challenge assumptions.</span></div>
+                    <div><i class="fa-solid fa-handshake" aria-hidden="true"></i><span><strong>Collaborative</strong>We build better together.</span></div>
+                    <div><i class="fa-solid fa-bolt" aria-hidden="true"></i><span><strong>Purposeful</strong>Every feature solves a need.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faqTitle">
+            <div class="faq-heading">
+                <p class="faq-eyebrow">NEED TO KNOW MORE?</p>
+                <h2 id="faqTitle">Frequently Asked Questions</h2>
+                <p>Answers to common questions about the REFLITE Hotel Management System.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is the REFLITE Hotel Management System?</summary>
+                    <p>It is a centralized platform for managing hotel operations, including properties, reservations, rooms and coordination between hotel departments.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I manage multiple hotel properties?</summary>
+                    <p>Yes. The system is designed to manage multiple properties through one platform, with property-level access and organized administration.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does the system help with reservations?</summary>
+                    <p>It helps teams organize bookings, review room availability and keep reservation records and histories in one place.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can staff track room status and housekeeping?</summary>
+                    <p>Yes. Teams can manage room status, categories, pricing, availability and housekeeping activity from the room-management workflow.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does the system provide hotel performance insights?</summary>
+                    <p>It includes operational analytics such as occupancy tracking, revenue insights and reports to help teams make informed decisions.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can different departments use the platform?</summary>
+                    <p>Yes. Authorized departments can access relevant information and coordinate their daily activities through the centralized system.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+            <div class="contact-orb contact-orb-one"></div>
+            <div class="contact-orb contact-orb-two"></div>
+            <div class="contact-grid"></div>
+            <span class="contact-dot contact-dot-one"></span>
+            <span class="contact-dot contact-dot-two"></span>
+            <span class="contact-dot contact-dot-three"></span>
+            <div class="contact-shell">
+                <div class="contact-content">
+                    <p class="section-eyebrow">LET'S BUILD SOMETHING BETTER</p>
+                    <h2 id="contactTitle">Make every stay simpler to manage</h2>
+                    <p>See how REFLITE can bring your hotel operations, teams and guests into one connected experience.</p>
+                    <div class="contact-actions">
+                        <a class="contact-primary" href="mailto:reflitetecnologies@gmail.com">
+                            <span>Request a demo</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-secondary" href="tel:+254115295927">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span>Talk to sales</span>
+                        </a>
+                    </div>
+                </div>
+                <aside class="contact-cards" aria-label="Contact options">
+                    <a href="mailto:reflitetecnologies@gmail.com" class="contact-card">
+                        <span class="contact-card-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <span><small>Email us</small><strong>reflitetecnologies@gmail.com</strong></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-card-arrow" aria-hidden="true"></i>
+                    </a>
+                    <a href="tel:+254115295927" class="contact-card">
+                        <span class="contact-card-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                        <span><small>Call our team</small><strong>Available weekdays</strong></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square contact-card-arrow" aria-hidden="true"></i>
+                    </a>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <img src="IMAGES/REFLITE-TECH.webp" alt="REFLITE Technologies" loading="lazy" decoding="async">
+            <p>Smarter systems for exceptional hospitality.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#culture">Culture</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 REFLITE Technologies. All rights reserved.</p>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/+254115295927?text=Hello%20REFLITE%20TECHNOLOGIES%20I%20would%20like%20to%20learn%20more%20about%20your%20hotel%20management%20solutions." target="_blank" rel="noopener noreferrer" aria-label="Chat with REFLITE on WhatsApp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+    <script src="script.js"></script>
+</body>
+</html>

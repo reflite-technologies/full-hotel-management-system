@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f5f7fa">
+    <title>Inventory | REFLITE</title>
+    <link rel="stylesheet" href="../SUPER_ADMIN/style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="admin-pages.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="hotel-dashboard administrator-page" data-section="inventory">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header><div class="dashboard-header-spacer"></div><button class="user-details" id="profile-trigger" type="button" aria-expanded="false" aria-controls="profile-menu"><span class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span class="user-information"><span class="name" id="administrator-name">Administrator</span><span class="role">Hotel Administrator</span></span><i class="fa fa-caret-down caret" aria-hidden="true"></i></button><div class="drop-down" id="profile-menu" hidden><div class="profile-pic"><i class="fa-regular fa-user" aria-hidden="true"></i></div><div class="user-information"><h3 class="name" id="profile-name">Administrator</h3><p class="email" id="profile-email"></p></div><button class="log-out" type="button" data-sign-out><i class="fa fa-power-off" aria-hidden="true"></i> Sign out</button></div><button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button></header>
+    <aside>
+       <div class="logo hotel-brand" style="width:80%;">
+            <img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo"  style="filter: drop-shadow(1px 1px 1px #fff);">
+            <p id="hotel-name" class="hotel-name">Your hotel</p>
+        </div>
+            <nav aria-label="Hotel administration"><ul>
+        <li><a href="dashboard.html" data-nav="dashboard"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a></li><li><a href="rooms.html" data-nav="rooms"><i class="fa-solid fa-bed" aria-hidden="true"></i> Rooms</a></li><li><a href="reservations.html" data-nav="reservations"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reservations</a></li><li><a href="payment.html" data-nav="payments"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payments</a></li><li><a href="staff.html" data-nav="staff"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Staff</a></li><li><a href="inventory.html" data-nav="inventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventory</a></li><li><a href="reports.html" data-nav="reports"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports</a></li><li><a href="users.html" data-nav="users"><i class="fa-solid fa-users" aria-hidden="true"></i> Users</a></li><li><a href="settings.html" data-nav="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li><li><button class="sidebar-signout" type="button" data-sign-out><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out</button></li>
+    </ul></nav><div class="sidebar-brand"><h1>Reflite Technologies</h1><p>Technology · Creativity · Innovation</p></div></aside>
+    <main><div class="container"><section class="banner" aria-labelledby="page-title"><div class="welcome"><p class="dashboard-eyebrow">HOTEL OPERATIONS</p><h1 id="page-title">Inventory</h1><p id="page-description">Track supplies, quantities, suppliers, and reorder levels.</p></div><div class="banner-image" aria-hidden="true"><img src="../IMAGES/banner-1.jpeg" alt=""><img src="../IMAGES/banner-2.jpeg" alt=""><img src="../IMAGES/banner-3.jpeg" alt=""><img src="../IMAGES/banner-4.jpeg" alt=""></div></section><p class="dashboard-data-error" id="page-error" role="alert" hidden></p><div id="admin-page-content"></div></div></main>
+    <dialog id="record-dialog" class="admin-record-dialog"><form id="record-form"><div class="admin-dialog-heading"><h2 id="record-dialog-title">Add inventory item</h2><button type="button" class="admin-dialog-close" aria-label="Close dialog">&times;</button></div><div id="record-form-fields" class="admin-form-grid"></div><p id="form-error" class="admin-form-error" role="alert" hidden></p><div class="admin-dialog-actions"><button type="button" class="settings-secondary" id="record-cancel">Cancel</button><button type="submit" class="payment-save-button">Save</button></div></form></dialog>
+    <script src="admin-pages.js" defer></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

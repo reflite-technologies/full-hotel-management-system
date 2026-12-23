@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Manager Operations | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="manager.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="manager-panel" data-page="operations">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div><p class="eyebrow" id="hotel-name-top">Your hotel</p><h1>Operations Control</h1></div>
+		<div class="topbar-actions"><span class="live-clock" id="live-clock">00:00:00</span><a class="header-link" href="dashboard.html">Dashboard</a><button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button><button type="button" class="sign-out" id="sign-out">Sign out</button></div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Manager navigation">
+			<a href="dashboard.html">Dashboard</a><a class="active" href="operations.html">Operations</a><a href="reservations.html">Reservations</a><a href="staff.html">Staff</a><a href="reports.html">Reports</a><a href="settings.html">Settings</a>
+		</nav>
+		<div class="manager-card"><span class="avatar" id="manager-avatar">M</span><div><strong id="manager-name">Hotel Manager</strong><small id="manager-role">Manager</small></div></div>
+	</aside>
+
+	<main class="dashboard-content manager-operations-page">
+		<p class="manager-error" id="manager-error" role="alert" hidden></p>
+		<section class="dashboard-heading">
+			<div><p class="eyebrow">Daily control room</p><h2>Operations</h2><p>Track room readiness, maintenance, and team assignments.</p></div>
+			<div class="operations-summary"><span><strong id="operations-open-count">0</strong> open tasks</span><span><strong id="operations-ready-count">0</strong> rooms ready</span></div>
+		</section>
+
+		<section class="metric-grid operations-metrics" aria-label="Operations summary">
+			<article class="metric-card metric-blue"><span>Rooms ready</span><strong id="operations-ready-summary">—</strong><small>Available rooms</small></article>
+			<article class="metric-card metric-green"><span>Occupied rooms</span><strong id="operations-occupied-summary">—</strong><small>Current hotel occupancy</small></article>
+			<article class="metric-card metric-orange"><span>Maintenance</span><strong id="operations-maintenance-summary">—</strong><small>Rooms unavailable for repair</small></article>
+			<article class="metric-card metric-red"><span>Open tasks</span><strong id="unassigned-task-count">—</strong><small>Tasks still in progress</small></article>
+		</section>
+
+		<section class="panel operations-table-panel">
+			<div class="panel-heading"><div><p class="eyebrow">Room readiness</p><h3>Room operations</h3></div><div class="table-controls"><label for="operation-status">Status</label><select id="operation-status"><option value="all">All statuses</option><option value="available">Available</option><option value="occupied">Occupied</option><option value="reserved">Reserved</option><option value="maintenance">Maintenance</option></select><label class="search-label" for="operation-search">Search<input type="search" id="operation-search" placeholder="Room or guest"></label></div></div>
+			<div class="table-wrapper"><table id="operations-table"><thead><tr><th>Room</th><th>Current guest</th><th>Room type / floor</th><th>Maintenance details</th><th>Status</th><th>Action</th></tr></thead><tbody>
+				<tr><td class="empty-state" colspan="6">Loading rooms…</td></tr>
+			</tbody></table><p class="empty-state" id="no-operation-results" hidden>No rooms match the selected filters.</p></div>
+		</section>
+
+		<section class="operations-lower-grid">
+			<article class="panel"><div class="panel-heading"><div><p class="eyebrow">Work allocation</p><h3>Assign an operations task</h3></div><span class="panel-badge">Manager only</span></div><form id="operations-task-form" class="operations-task-form"><div class="manager-form-grid"><label>Task type *<select name="task_type" id="operation-task-type" required><option value="" selected disabled>Select task</option><option>Room cleaning</option><option>Maintenance inspection</option><option>Guest request</option><option>Room inspection</option></select></label><label>Room / area *<input type="text" name="task_area" id="operation-task-area" placeholder="e.g. Room 208" required></label><label>Assign to *<select name="staff_id" id="operation-assigned-to" required><option value="" selected disabled>Load staff roster…</option></select></label><label>Priority *<select name="priority" id="operation-priority" required><option value="Normal">Normal</option><option value="High">High</option><option value="Urgent">Urgent</option></select></label><label>Due date *<input type="date" name="due_date" id="operation-due-date" required></label><label>Due time *<input type="time" name="due_time" id="operation-due-time" required></label><label class="manager-field-wide">Instructions<textarea name="instructions" id="operation-instructions" rows="3" maxlength="2000" placeholder="Add instructions for the assigned team"></textarea></label></div><div class="manager-form-actions"><button type="reset" class="secondary-button">Clear form</button><button type="submit" class="primary-button">Assign task</button></div><p class="form-feedback" id="operations-task-feedback" role="status"></p></form></article>
+			<article class="panel"><div class="panel-heading"><div><p class="eyebrow">Today's queue</p><h3>Assigned tasks</h3></div></div><ul class="operations-task-list" id="operations-task-list"><li class="empty-state">Loading tasks…</li></ul></article>
+		</section>
+	</main>
+	<script src="manager.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="log-in_page.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body>
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <main class="container">
+       
+        <section class="information" aria-label="About REFLITE">
+             <div class="logo">
+                <img src="../IMAGES/logo.png" alt="REFLITE">
+            </div>
+            <div class="additional-info">
+                <h2>Welcome to our hotel management system.</h2>
+                <h4>Connect. Collaborate. Succeed.</h4>
+                <div class="icons">
+                    <div class="accomodation">
+                        <i class="fas fa-bed" aria-hidden="true"></i>
+                        <p>Accommodation</p>
+                    </div>
+                    <div class="security">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <p>Security</p>
+                    </div>
+                    <div class="easy-management">
+                        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                        <p>Easy Management</p>
+                    </div>
+                    <div class="customer-support">
+                        <i class="fas fa-headset" aria-hidden="true"></i>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+                <div class="more-info">
+                    <i class="fas fa-hotel" aria-hidden="true"></i>
+                    <div class="content">
+                        <h3>One Account, Multiple Hotels</h3>
+                        <p>Register once and access your favorite hotels across different locations.</p>
+                    </div>
+                    <button class="learn-more" type="button">Learn More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </section>
+        <section class="form" aria-labelledby="login-heading">
+            <div class="form-logo">
+                <img src="../IMAGES/logo.png" alt="REFLITE">
+            </div>
+            <h1 id="login-heading">Welcome Back!</h1>
+            <p>Sign in to your <strong>REFLITE</strong> account</p>
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required autofocus>
+                <label for="email">Email Address</label>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+            </div>
+
+             <div class="input-group">
+                <input type="password" id="password" name="password" placeholder=" " autocomplete="current-password" required>
+                <label for="password">Password</label>
+                <i class="fas fa-lock" aria-hidden="true"></i>
+            </div>
+            <div class="show-password">
+                <input type="checkbox" id="show-password">
+                <label for="show-password">Show Password</label>
+            </div>
+            <div class="confirm">
+                <div class="checkbox">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">Remember Me</label>
+                </div>
+                <a href="#" id="forgot-password">Forgot Password?</a>
+            </div>
+            <button type="submit" id="login-button">Log In</button>
+            <p>Don't have an account? <a href="#" id="signup">Sign Up</a></p>
+
+            <section class="add-hotel" aria-labelledby="add-hotel-title">
+                <div class="add-hotel-copy">
+                    <span class="add-hotel-icon" aria-hidden="true">
+                        <i class="fa-solid fa-hotel"></i>
+                    </span>
+                    <div>
+                        <p class="add-hotel-eyebrow">FOR HOTEL OWNERS</p>
+                        <h2 id="add-hotel-title">List your property</h2>
+                        <p class="add-hotel-description">Manage your hotel with REFLITE.</p>
+                    </div>
+                </div>
+                <button class="add-hotel-button" type="button" id="add-hotel-button">
+                    Add Hotel
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </section>
+        </section>
+        
+    </main>
+
+    <script src="log-in.js"></script>
+</body>
+</html>

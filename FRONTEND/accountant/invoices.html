@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Invoices | Reflite Hotel</title>
+	<link rel="shortcut icon" href="../IMAGES/logo.png">
+	<link rel="stylesheet" href="accountant.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../table-tools.css">
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="accountant-panel" data-page="invoices">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow" id="hotel-name-top">Your hotel</p>
+			<h1>Invoices</h1>
+		</div>
+		<div class="topbar-actions">
+			<span class="live-clock" id="live-clock">00:00:00</span>
+			<button type="button" class="icon-button" id="refresh-dashboard">Refresh</button>
+			<button type="button" class="mode icon-button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+			<button type="button" class="sign-out" id="sign-out">Sign out</button>
+		</div>
+	</header>
+
+	<aside class="sidebar">
+		<a class="brand-mark hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="" style="filter: drop-shadow(1px 1px 1px #fff);"><span id="hotel-name">Your hotel</span></a>
+		<nav aria-label="Accountant navigation">
+			<a href="dashboard.html">Dashboard</a>
+			<a href="payments.html">Payments</a>
+			<a class="active" href="invoices.html">Invoices</a>
+			<a href="expenses.html">Expenses</a>
+			<a href="payroll.html">Payroll</a>
+			<a href="reports.html">Reports</a>
+			<a href="settings.html">Settings</a>
+		</nav>
+		<div class="accountant-card">
+			<span class="avatar" id="accountant-avatar">A</span>
+			<div>
+				<strong id="accountant-name">Accountant</strong>
+				<small id="accountant-role">Accounting</small>
+			</div>
+		</div>
+	</aside>
+
+	<main class="dashboard-content">
+		<section class="page-header">
+			<div>
+				<p class="eyebrow">Billing</p>
+				<h1>Invoice management</h1>
+				<p>Create, issue, and track guest and supplier invoices.</p>
+			</div>
+			<div class="toolbar">
+				<label class="search-label" for="invoice-search">Search<input type="search" id="invoice-search" placeholder="Invoice number"></label>
+			</div>
+		</section>
+
+		<section class="accounting-grid">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Generate</p>
+						<h3>New invoice</h3>
+					</div>
+				</div>
+
+				<form id="invoice-form" class="form-stack">
+					<div class="form-grid">
+						<label>Invoice number<input type="text" name="invoice_number" placeholder="INV-2050" required></label>
+						<label>Client / guest<input type="text" name="client_name" placeholder="Guest or vendor name" required></label>
+						<label>Room / unit<input type="text" name="unit" placeholder="Room 311 / Conference hall" required></label>
+						<label>Issue date<input type="date" name="issue_date" required></label>
+						<label>Due date<input type="date" name="due_date" required></label>
+						<label>Tax rate<select name="tax_rate">
+							<option value="16" selected>16%</option>
+							<option value="10">10%</option>
+							<option value="0">0%</option>
+						</select></label>
+						<label>Subtotal (KES)<input type="number" name="subtotal" min="0" step="0.01" placeholder="45000" required></label>
+						<label>Currency<input type="text" name="currency" value="KES" readonly></label>
+						<label class="full-width">Notes<textarea name="notes" placeholder="Add invoice details, services, or terms."></textarea></label>
+					</div>
+
+					<div class="form-actions">
+						<button type="reset" class="secondary-button">Clear</button>
+						<button type="submit" class="primary-button">Issue invoice</button>
+					</div>
+					<p class="form-feedback" id="invoice-feedback" role="status"></p>
+				</form>
+			</article>
+
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">Overview</p>
+						<h3>Invoice summary</h3>
+					</div>
+				</div>
+
+				<ul class="summary-list">
+					<li class="summary-item"><span>Drafts</span><strong>06</strong></li>
+					<li class="summary-item"><span>Issued this month</span><strong>44</strong></li>
+					<li class="summary-item"><span>Collected</span><strong>Ksh 1.84M</strong></li>
+					<li class="summary-item"><span>Unpaid</span><strong>Ksh 176.2K</strong></li>
+				</ul>
+			</article>
+		</section>
+
+		<section class="table-panel" style="width: 100%;margin-left: 0;">
+			<article class="panel">
+				<div class="panel-heading">
+					<div>
+						<p class="eyebrow">List</p>
+						<h3>Invoice register</h3>
+					</div>
+					<div class="table-controls">
+						<label for="invoice-status-filter">Status</label>
+						<select id="invoice-status-filter">
+							<option value="all">All</option>
+							<option value="paid">Paid</option>
+							<option value="pending">Unpaid / partial</option>
+							<option value="overdue">Overdue</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="table-wrapper">
+					<table id="invoice-table">
+						<thead>
+							<tr>
+								<th>Invoice</th>
+								<th>Client</th>
+								<th>Due date</th>
+								<th>Amount</th>
+								<th>Status</th>
+								<th>Invoice</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr data-status="paid">
+								<td>INV-2041</td>
+								<td>Reflex Murunga</td>
+								<td>20 Sep 2026</td>
+								<td>Ksh 72,500</td>
+								<td><span class="status-pill paid">Paid</span></td>
+							</tr>
+							<tr data-status="pending">
+								<td>INV-2043</td>
+								<td>Grace Wambui</td>
+								<td>25 Sep 2026</td>
+								<td>Ksh 54,000</td>
+								<td><span class="status-pill pending">Pending</span></td>
+							</tr>
+							<tr data-status="overdue">
+								<td>INV-2046</td>
+								<td>Daniel Otieno</td>
+								<td>15 Sep 2026</td>
+								<td>Ksh 68,000</td>
+								<td><span class="status-pill overdue">Overdue</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</article>
+		</section>
+	</main>
+
+	<script src="accountant.js"></script>
+    <script src="../table-tools.js"></script>
+</body>
+</html>

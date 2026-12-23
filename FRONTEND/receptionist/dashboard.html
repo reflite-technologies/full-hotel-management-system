@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reception Desk | REFLITE</title>
+    <link rel="stylesheet" href="receptionist.css">
+    <link rel="shortcut icon" href="../IMAGES/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="../page-transitions.css" data-page-transition-assets>
+    <link rel="stylesheet" href="../system-unified.css">
+</head>
+<body class="receptionist-panel">
+    <script src="../page-transitions.js" data-page-transition-assets></script>
+    <header class="reception-topbar">
+        <div><p class="eyebrow" id="hotel-name-top">Hotel reception</p><h1>Reception Desk</h1></div>
+        <div class="topbar-actions">
+            <span class="live-clock" id="live-clock">--:--:--</span>
+            <button type="button" class="icon-button notification-toggle" id="notification-toggle" aria-label="Notifications" aria-haspopup="dialog" aria-controls="reception-notifications">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i><span id="notification-count" hidden>0</span>
+            </button>
+            <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch theme"><i class="fa-regular fa-moon"></i></button>
+            <button type="button" class="sign-out" id="sign-out"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
+        </div>
+    </header>
+    <aside class="reception-sidebar">
+        <a class="hotel-brand" href="dashboard.html"><img id="hotel-logo" src="../IMAGES/logo.png" alt="Hotel logo"><span id="hotel-name">Your hotel</span></a>
+        <nav aria-label="Reception navigation">
+            <button class="active" type="button" data-section="overview"><i class="fa-solid fa-house"></i>Overview</button>
+            <button type="button" data-section="reservations"><i class="fa-solid fa-calendar-check"></i>Reservations</button>
+            <button type="button" data-section="guests"><i class="fa-solid fa-user-group"></i>Guest accounts</button>
+            <button type="button" data-section="rooms"><i class="fa-solid fa-bed"></i>Available rooms</button>
+            <button type="button" data-section="attendance"><i class="fa-regular fa-clock"></i>Attendance</button>
+            <button type="button" data-section="payments"><i class="fa-solid fa-credit-card"></i>Payments</button>
+            <button type="button" data-section="settings"><i class="fa-solid fa-gear"></i>Settings</button>
+        </nav>
+        <div class="reception-identity"><span id="reception-avatar">R</span><div><strong id="reception-name">Receptionist</strong><small>Front desk</small></div></div>
+    </aside>
+    <main class="reception-main">
+        <p class="page-error" id="page-error" role="alert" hidden></p>
+
+        <section class="panel-section active" data-panel="overview">
+            <div class="section-heading"><div><p class="eyebrow">Front desk</p><h2>Today's overview</h2></div><button type="button" class="primary-button" data-show-reservation><i class="fa-solid fa-calendar-plus"></i> New reservation</button></div>
+            <section class="metric-grid">
+                <article><span>Total rooms</span><strong id="metric-total-rooms">—</strong><small>All room inventory</small></article>
+                <article class="green"><span>Available</span><strong id="metric-available-rooms">—</strong><small>Ready for guests</small></article>
+                <article class="orange"><span>Arriving today</span><strong id="metric-arrivals">—</strong><small>Today's check-ins</small></article>
+                <article class="purple"><span>Registered guests</span><strong id="metric-guests">—</strong><small>At this hotel</small></article>
+            </section>
+            <section class="metric-grid staff-metric-grid" aria-label="My attendance and task summary">
+                <article><span>Attendance status</span><strong id="metric-attendance">—</strong><small id="metric-clock-in">Today's shift</small></article>
+                <article class="green"><span>Open tasks</span><strong id="metric-open-tasks">—</strong><small><span id="metric-due-today">0</span> due today</small></article>
+                <article class="orange"><span>In progress</span><strong id="metric-in-progress">—</strong><small>Assigned tasks</small></article>
+                <article class="purple"><span>Overdue tasks</span><strong id="metric-overdue">—</strong><small>Follow up this shift</small></article>
+            </section>
+            <section class="overview-grid">
+                <article class="recent-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">Shift</p><h3>Today's workload</h3></div><button type="button" class="text-button" data-section-link="attendance">Attendance record</button></div>
+                    <ul class="workload-list">
+                        <li><span>Tasks due today</span><strong id="workload-due">—</strong></li>
+                        <li><span>Tasks in progress</span><strong id="workload-progress">—</strong></li>
+                        <li><span>Open tasks</span><strong id="workload-open">—</strong></li>
+                        <li><span>Overdue tasks</span><strong id="workload-overdue">—</strong></li>
+                    </ul>
+                </article>
+                <article class="recent-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">Front desk</p><h3>My attendance</h3></div><span class="status-pill" id="attendance-today-status">Not recorded</span></div>
+                    <p class="attendance-summary" id="attendance-today-summary">Mark your own attendance or update a staff member's record.</p>
+                    <form id="attendance-overview-form" class="service-form attendance-form compact-attendance-form">
+                        <label class="wide">Staff member (select yourself for your attendance)<select name="staff_id" class="attendance-staff-select" required><option value="">Select staff member</option></select></label>
+                        <label>Date<input type="date" name="date" required></label>
+                        <label>Shift<select name="shift" required><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+                        <label>Clock-in<input type="time" name="clock_in"></label>
+                        <label>Clock-out<input type="time" name="clock_out"></label>
+                        <label>Break start<input type="time" name="break_start"></label>
+                        <label>Break end<input type="time" name="break_end"></label>
+                        <label>Status<select name="status" required><option value="present">Present</option><option value="late">Late</option><option value="break">On break</option><option value="off_duty">Off duty</option><option value="leave">Leave</option></select></label>
+                        <div class="form-actions"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Save attendance</button></div>
+                        <p class="form-feedback wide" id="attendance-overview-feedback" role="status"></p>
+                    </form>
+                    <button type="button" class="text-button" data-section-link="attendance">View attendance history</button>
+                </article>
+            </section>
+            <section class="recent-panel task-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Assigned work</p><h3>My tasks</h3></div><span class="status-pill" id="task-count">0 tasks</span></div>
+                <div class="table-wrap"><table><thead><tr><th>Task</th><th>Room / area</th><th>Priority</th><th>Due</th><th>Status</th></tr></thead><tbody id="dashboard-task-rows"></tbody></table></div>
+                <p class="empty-state" id="dashboard-task-empty">No tasks assigned yet.</p>
+            </section>
+            <section class="recent-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Activity</p><h3>Recent reservations</h3></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Stay</th><th>Status</th></tr></thead><tbody id="recent-reservations"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="panel-section" data-panel="reservations">
+            <div class="section-heading"><div><p class="eyebrow">Booking desk</p><h2>Reservations</h2></div><button type="button" class="primary-button" data-show-reservation><i class="fa-solid fa-plus"></i> Make reservation</button></div>
+            <form id="reservation-form" class="service-form">
+                <label>Guest<select name="guest_id" id="reservation-guest" required><option value="">Select guest</option></select></label>
+                <label>Room<select name="room_id" id="reservation-room" required><option value="">Select available room</option></select></label>
+                <label>Check-in<input type="date" name="check_in" required></label>
+                <label>Check-out<input type="date" name="check_out" required></label>
+                <label>Status<select name="status"><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="checked_in">Checked in</option></select></label>
+                <label>Amount paid<input type="number" name="amount_paid" min="0" step="0.01" value="0"></label>
+                <label class="wide">Notes<textarea name="notes" rows="2" placeholder="Special requests or front desk notes"></textarea></label>
+                <div class="form-actions wide"><button type="button" class="secondary-button" id="reservation-reset">Clear</button><button type="submit" class="primary-button">Create reservation</button></div>
+                <p class="form-feedback wide" id="reservation-feedback" role="status"></p>
+            </form>
+            <div class="recent-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Guest flow</p><h3>Reservation list</h3></div><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="reservation-search" placeholder="Search guest or room"></label></div>
+                <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody id="reservation-list"></tbody></table></div>
+            </div>
+        </section>
+
+        <section class="panel-section" data-panel="guests">
+            <div class="section-heading"><div><p class="eyebrow">Guest directory</p><h2>Create guest account</h2></div></div>
+            <form id="guest-form" class="service-form guest-form">
+                <label>Full name<input type="text" name="name" maxlength="150" required></label>
+                <label>Email address<input type="email" name="email" maxlength="255" required></label>
+                <label>Phone number<input type="tel" name="phone" maxlength="40"></label>
+                <label>Temporary password<input type="password" name="password" minlength="8" required></label>
+                <div class="form-actions wide"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Create guest account</button></div>
+                <p class="form-feedback wide" id="guest-feedback" role="status"></p>
+            </form>
+            <div class="recent-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Accounts</p><h3>Registered guests</h3></div><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="guest-search" placeholder="Search guest"></label></div>
+                <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead><tbody id="guest-list"></tbody></table></div>
+            </div>
+        </section>
+
+        <section class="panel-section" data-panel="rooms">
+            <div class="section-heading"><div><p class="eyebrow">Room inventory</p><h2>Room availability</h2></div><button type="button" class="secondary-button" id="refresh-rooms"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+            <div class="room-filters"><label>Status<select id="room-status-filter"><option value="all">All rooms</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="occupied">Occupied</option><option value="maintenance">Maintenance</option></select></label><label>Search<input type="search" id="room-search" placeholder="Room number or type"></label></div>
+            <div class="room-grid" id="room-grid"></div>
+        </section>
+
+        <section class="panel-section" data-panel="attendance">
+            <div class="section-heading"><div><p class="eyebrow">Staff attendance</p><h2>Attendance</h2></div></div>
+            <form id="attendance-form" class="service-form attendance-form">
+                <label class="wide">Staff member (select yourself for your attendance)<select name="staff_id" class="attendance-staff-select" required><option value="">Select staff member</option></select></label>
+                <label>Date<input type="date" name="date" required></label>
+                <label>Shift<select name="shift" required><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+                <label>Clock-in<input type="time" name="clock_in"></label>
+                <label>Clock-out<input type="time" name="clock_out"></label>
+                <label>Break start<input type="time" name="break_start"></label>
+                <label>Break end<input type="time" name="break_end"></label>
+                <label>Status<select name="status" required><option value="present">Present</option><option value="late">Late</option><option value="break">On break</option><option value="off_duty">Off duty</option><option value="leave">Leave</option></select></label>
+                <label class="wide">Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Shift notes or issues"></textarea></label>
+                <div class="form-actions wide"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Save attendance</button></div>
+                <p class="form-feedback wide" id="attendance-feedback" role="status"></p>
+            </form>
+            <section class="recent-panel">
+                <div class="panel-heading"><div><p class="eyebrow">History</p><h3>Recent attendance</h3></div><span class="status-pill" id="attendance-count">0 records</span></div>
+                <div class="table-wrap"><table><thead><tr><th>Staff member</th><th>Date</th><th>Shift</th><th>Clock-in</th><th>Clock-out</th><th>Break</th><th>Status</th><th>Notes</th></tr></thead><tbody id="attendance-rows"></tbody></table></div>
+                <p class="empty-state" id="attendance-empty">No attendance records yet.</p>
+            </section>
+        </section>
+
+        <section class="panel-section" data-panel="payments">
+            <div class="section-heading"><div><p class="eyebrow">Collections</p><h2>Payments</h2></div><button type="button" class="secondary-button" id="refresh-payments"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+            <section class="metric-grid payment-metrics">
+                <article><span>Total collected by you</span><strong id="payment-total">KES 0.00</strong><small>Your recorded collections</small></article>
+            </section>
+            <section class="recent-panel payment-form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Entry</p><h3>Record reservation payment</h3></div></div>
+                <form id="payment-form" class="service-form">
+                    <label>Reservation<select name="reservation_id" id="payment-reservation" required><option value="">Select a reservation</option></select></label>
+                    <label>Amount received (KES)<input type="number" name="amount" min="0.01" step="0.01" required></label>
+                    <label>Payment date<input type="date" name="date" required></label>
+                    <label>Payment method<select name="method" required><option value="Mpesa">M-Pesa</option><option value="Cash">Cash</option><option value="Card">Card</option><option value="Bank Transfer">Bank transfer</option></select></label>
+                    <label class="wide">Details<input type="text" name="details" maxlength="255" placeholder="Optional payment reference or note"></label>
+                    <div class="form-actions wide"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Record payment</button></div>
+                    <p class="form-feedback wide" id="payment-feedback" role="status"></p>
+                </form>
+            </section>
+            <section class="recent-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Your collections</p><h3>Payment register</h3></div><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="payment-search" placeholder="Guest, room or reference"></label></div>
+                <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Receipt / reference</th><th>Date</th><th>Room / unit</th><th>Method</th><th>Received</th><th>Status</th><th>Receipt</th></tr></thead><tbody id="payment-rows"></tbody></table></div>
+                <p class="empty-state" id="payment-empty">You have not recorded any payments yet.</p>
+                <p class="form-feedback" id="receipt-feedback" role="status"></p>
+            </section>
+        </section>
+
+        <section class="panel-section" data-panel="settings">
+            <div class="section-heading"><div><p class="eyebrow">Account</p><h2>Settings</h2></div></div>
+            <div class="settings-grid">
+                <article class="recent-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">Profile</p><h3>Receptionist details</h3></div></div>
+                    <form id="profile-settings-form" class="service-form settings-form">
+                        <label>Name<input type="text" name="name" maxlength="150" autocomplete="name" required></label>
+                        <label>Email<input type="email" name="email" maxlength="255" autocomplete="email" required></label>
+                        <label>Phone<input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
+                        <label>Hotel<input type="text" id="settings-hotel-name" readonly></label>
+                        <div class="form-actions wide"><button type="submit" class="primary-button">Save profile</button></div>
+                        <p class="form-feedback wide" id="profile-settings-feedback" role="status"></p>
+                    </form>
+                </article>
+                <article class="recent-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">Appearance</p><h3>Display preference</h3></div></div>
+                    <form id="appearance-settings-form" class="service-form settings-form">
+                        <label>Theme<select name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+                        <div class="form-actions wide"><button type="submit" class="primary-button">Save appearance</button></div>
+                        <p class="form-feedback wide" id="appearance-settings-feedback" role="status"></p>
+                    </form>
+                </article>
+                <article class="recent-panel">
+                    <div class="panel-heading"><div><p class="eyebrow">Security</p><h3>Change password</h3></div></div>
+                    <form id="password-settings-form" class="service-form settings-form">
+                        <label class="wide">Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+                        <label>New password<input type="password" name="new_password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                        <label>Confirm new password<input type="password" name="confirm_password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+                        <div class="form-actions wide"><button type="reset" class="secondary-button">Clear</button><button type="submit" class="primary-button">Update password</button></div>
+                        <p class="form-feedback wide" id="password-settings-feedback" role="status"></p>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+    <dialog class="reception-notifications" id="reception-notifications" aria-labelledby="reception-notifications-title">
+        <div class="notification-heading">
+            <div><p class="eyebrow">Updates</p><h2 id="reception-notifications-title"><i class="fa-regular fa-bell" aria-hidden="true"></i> Room and reservation notifications</h2><p id="notification-status" role="status" aria-live="polite"></p></div>
+            <div class="notification-actions"><button type="button" id="mark-notifications-read">Mark all read</button><button type="button" id="close-notifications" aria-label="Close notifications"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+        </div>
+        <ul id="notification-list" class="notification-list"></ul>
+    </dialog>
+    <script src="receptionist.js" defer></script>
+</body>
+</html>
